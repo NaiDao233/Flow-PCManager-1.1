@@ -1,0 +1,12 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "remote-identity",
+    "generatedAt":  "2026-10-30T20:24:05.3414355+08:00",
+    "installOrderAfter":  "remote-keepalive",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+
+              ]
+}

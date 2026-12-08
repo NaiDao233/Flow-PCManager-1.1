@@ -1,0 +1,12 @@
+Third-Party Notice (HwPcMod Share Compatibility Engine)
+======================================================
+
+The optional Huawei Share compatibility channel (HwStarRiverWorker.exe)
+implements HarmonyOS 5/6/7 local-network file transfer interoperability
+with protocol reference to SoulLinkIly/HiShare:
+
+  Copyright (c) 2026 LCH (https://github.com/SoulLinkIly/HiShare)
+  License: PolyForm Noncommercial License 1.0.0
+  https://polyformproject.org/licenses/noncommercial/1.0.0/
+
+This software is provided for noncommercial personal use only.

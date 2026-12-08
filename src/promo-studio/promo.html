@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>流光 · FLOW 1.1 官方发布宣传片（V6 极简暗黑 WebGL 3D 旗舰版）</title>
+<style>
+  @font-face {
+    font-family: 'HarmonyOS Sans SC';
+    src: local('HarmonyOS Sans SC Bold'), local('HarmonyOS Sans SC');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'HarmonyOS Sans SC';
+    src: local('HarmonyOS Sans SC Medium'), local('HarmonyOS Sans SC');
+    font-weight: 500;
+  }
+  @font-face {
+    font-family: 'HarmonyOS Sans SC';
+    src: local('HarmonyOS Sans SC Regular'), local('HarmonyOS Sans SC');
+    font-weight: 400;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #020409;
+    font-family: 'HarmonyOS Sans SC', 'Microsoft YaHei UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #020409; }
+
+  /* Layer 1: Real-time WebGL2 Flagship Liquid Silk Aurora Shader (Apple / HarmonyOS NEXT Aesthetic!) */
+  #glCanvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 1; }
+  /* Layer 2: Precision Architectural 3D Vector Geometry, Aperture Dial, Signal Ripples & Oscilloscope */
+  #fxCanvas { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 3; pointer-events: none; }
+
+  /* Subtle Cinema Vignette, Letterbox & Anamorphic Light Streak */
+  #vignette {
+    position: absolute; inset: 0; z-index: 35; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, transparent 54%, rgba(1, 2, 6, 0.72) 100%);
+  }
+  .letterbox { position: absolute; left: 0; right: 0; height: 0px; z-index: 42; background: #000000; pointer-events: none; }
+  #lbTop { top: 0; }
+  #lbBot { bottom: 0; }
+
+  #anamorphicFlare {
+    position: absolute; left: -10%; width: 120%; top: 50%; height: 2px; z-index: 30;
+    transform: translateY(-50%); pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(64,168,255,0.18) 28%, rgba(185,244,255,0.88) 50%, rgba(64,168,255,0.18) 72%, transparent 100%);
+    box-shadow: 0 0 38px 6px rgba(72, 206, 255, 0.42);
+  }
+  #softGlow {
+    position: absolute; inset: 0; z-index: 45; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(150, 228, 255, 0.48) 0%, rgba(44, 132, 255, 0.14) 58%, transparent 100%);
+  }
+
+  .scene {
+    position: absolute; inset: 0; z-index: 15;
+    opacity: 0; pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  /* Pure Apple/HarmonyOS Pro Typography Gradients */
+  .grad-platinum {
+    background: linear-gradient(180deg, #FFFFFF 0%, #E4EEFF 58%, #8FD6FF 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .grad-cinema {
+    background: linear-gradient(120deg, #FFFFFF 0%, #B8EBFF 42%, #72BFFF 75%, #C6B2FF 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 22px; border-radius: 999px;
+    font-size: 17px; font-weight: 700; letter-spacing: 0.12em;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(180, 218, 255, 0.22);
+    color: #D8EEFF;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #56EEFF; box-shadow: 0 0 12px #56EEFF; }
+  .dot-rec  { width: 9px; height: 9px; border-radius: 50%; background: #FF3B5C; box-shadow: 0 0 16px #FF3B5C; }
+
+  /* Ultra-refined Apple Titanium Frosted Surface (Subtle, crisp 1px specular top-rim!) */
+  .ti-card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.068) 0%, rgba(16,24,44,0.48) 52%, rgba(7,11,22,0.74) 100%);
+    border: 1px solid rgba(176, 214, 255, 0.18);
+    box-shadow: 0 28px 72px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.18);
+    backdrop-filter: blur(28px);
+  }
+  .footnote {
+    position: absolute; left: 0; right: 0; bottom: 26px; text-align: center;
+    font-size: 14.5px; letter-spacing: 0.05em; z-index: 25;
+    color: rgba(178, 196, 224, 0.62);
+  }
+
+  /* ===== ACT 0: SURPRISE CINEMA OPENING HOOK ===== */
+  #s0 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .s0-kicker { position: absolute; top: 350px; font-size: 18px; font-weight: 700; letter-spacing: 0.36em; color: rgba(128, 224, 255, 0.85); opacity: 0; }
+  .s0-line {
+    position: absolute; font-size: 90px; font-weight: 700; letter-spacing: 0.03em;
+    color: #FFFFFF; text-shadow: 0 12px 54px rgba(0, 0, 0, 0.85), 0 0 48px rgba(64, 170, 255, 0.35);
+    opacity: 0;
+  }
+
+  /* ===== ACT 1: PURE LUXURY BRAND HERO ===== */
+  #s1 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .s1-icon-wrap { perspective: 1200px; }
+  .s1-icon {
+    width: 196px; height: 196px; border-radius: 44px;
+    filter: drop-shadow(0 30px 85px rgba(32, 128, 255, 0.65));
+    box-shadow: 0 0 0 1px rgba(190, 232, 255, 0.38);
+  }
+  .s1-title { font-size: 122px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.06; margin-top: 24px; }
+  .s1-sub { font-size: 38px; font-weight: 600; color: #FFFFFF; letter-spacing: 0.16em; margin-top: 16px; }
+  .s1-sub span { color: #6CEEFF; }
+  .s1-mini { font-size: 21px; color: rgba(200, 220, 248, 0.74); letter-spacing: 0.22em; margin-top: 14px; }
+
+  /* ===== ACT 2: LIVE 2-STAGE DIRECT INSTALL SHOWCASE ===== */
+  #s2 { display: flex; align-items: center; justify-content: space-between; padding: 0 96px; }
+  .left-col { width: 675px; z-index: 4; }
+  .sec-h1 { font-size: 84px; font-weight: 700; line-height: 1.12; margin-top: 22px; letter-spacing: -0.02em; }
+  .sec-sub { font-size: 25px; color: rgba(206, 224, 248, 0.82); margin-top: 22px; line-height: 1.62; font-weight: 400; }
+  .sec-tags { display: flex; flex-direction: column; gap: 14px; margin-top: 34px; }
+  .sec-tag {
+    display: inline-flex; align-items: center; gap: 14px; align-self: flex-start;
+    padding: 14px 26px; border-radius: 16px; font-size: 20.5px; font-weight: 600; color: #ECF5FF;
+  }
+  .stage-3d {
+    position: relative; width: 990px; height: 690px;
+    perspective: 2000px; display: flex; align-items: center; justify-content: center;
+  }
+  .ui-win {
+    position: absolute; width: 900px; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 56px 140px rgba(0,0,0,0.86), 0 0 0 1px rgba(176,220,255,0.32), 0 0 85px rgba(34,122,255,0.18);
+    background: #FFFFFF;
+  }
+  .ui-win img { display: block; width: 100%; height: auto; }
+  .sheen {
+    position: absolute; inset: -40% -60%;
+    background: linear-gradient(110deg, transparent 39%, rgba(255,255,255,0.40) 50%, transparent 61%);
+    pointer-events: none;
+  }
+  #clickRipple {
+    position: absolute; left: 50%; top: 72%; width: 58px; height: 58px;
+    margin-left: -29px; margin-top: -29px; border-radius: 50%;
+    border: 2.5px solid #52EEFF; background: rgba(82, 238, 255, 0.24);
+    box-shadow: 0 0 28px #52EEFF; opacity: 0; pointer-events: none; z-index: 12;
+  }
+  .live-pill {
+    position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); z-index: 14;
+    padding: 10px 26px; border-radius: 999px; font-size: 17.5px; font-weight: 600;
+    background: rgba(8, 15, 30, 0.86); border: 1px solid rgba(132, 214, 255, 0.34);
+    color: #9CEEFF; backdrop-filter: blur(20px); white-space: nowrap;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.60);
+  }
+
+  /* ===== ACT 3: 3-WINDOW 3D PARALLAX MAINTENANCE FAN-OUT ===== */
+  #s3 { display: flex; align-items: center; justify-content: space-between; padding: 0 96px; }
+  .fan-card {
+    position: absolute; width: 820px; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 46px 120px rgba(0,0,0,0.84), 0 0 0 1px rgba(170,218,255,0.28);
+    background: #FFFFFF;
+  }
+  .fan-card img { display: block; width: 100%; height: auto; }
+  .shield-hud {
+    position: absolute; right: 26px; bottom: 48px; z-index: 12;
+    display: flex; align-items: center; gap: 14px;
+    padding: 15px 24px; border-radius: 18px;
+    background: linear-gradient(145deg, rgba(16, 185, 129, 0.24) 0%, rgba(10, 22, 44, 0.86) 62%, rgba(5, 10, 22, 0.92) 100%);
+    border: 1.5px solid rgba(110, 247, 212, 0.48);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 32px rgba(34, 211, 238, 0.22), inset 0 1px 0 rgba(255,255,255,0.28);
+    backdrop-filter: blur(22px);
+    opacity: 0;
+  }
+  .shield-hud-t { font-size: 20px; font-weight: 700; color: #ECFEFF; letter-spacing: 0.04em; }
+  .shield-hud-s { font-size: 14.5px; font-weight: 500; color: rgba(186, 242, 232, 0.86); margin-top: 2px; }
+
+  /* ===== ACT 4: 4K 120FPS 100Mbps APPLE PRORES / CINEMA LINE BREAKTHROUGH ===== */
+  #s4 { display: flex; flex-direction: column; justify-content: space-between; padding: 58px 92px 58px; }
+  .vf-corner { position: absolute; width: 34px; height: 34px; border-color: rgba(154, 222, 255, 0.36); border-style: solid; border-width: 0; }
+  .vf-tl { top: 42px; left: 54px; border-top-width: 1.8px; border-left-width: 1.8px; }
+  .vf-tr { top: 42px; right: 54px; border-top-width: 1.8px; border-right-width: 1.8px; }
+  .vf-bl { bottom: 42px; left: 54px; border-bottom-width: 1.8px; border-left-width: 1.8px; }
+  .vf-br { bottom: 42px; right: 54px; border-bottom-width: 1.8px; border-right-width: 1.8px; }
+
+  .cam-hud-top { display: flex; align-items: center; justify-content: space-between; }
+  .cam-tc {
+    font-family: 'Consolas', 'HarmonyOS Sans SC', monospace;
+    font-size: 20px; font-weight: 700; letter-spacing: 0.14em; color: #DCEEFF;
+    padding: 8px 22px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(164, 214, 255, 0.22);
+    backdrop-filter: blur(18px);
+  }
+  .cam-hero { text-align: center; margin-top: 8px; }
+  .cam-h1 { font-size: 98px; font-weight: 700; line-height: 1.06; letter-spacing: -0.01em; }
+  .cam-sub { font-size: 25px; color: rgba(206, 226, 250, 0.84); margin-top: 16px; }
+
+  .cam-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; width: 100%; }
+  .cam-card { border-radius: 26px; padding: 34px 34px 30px; }
+  .cam-card.mid {
+    background: linear-gradient(155deg, rgba(40, 122, 255, 0.24) 0%, rgba(16, 30, 60, 0.62) 60%, rgba(8, 14, 28, 0.80) 100%);
+    border-color: rgba(116, 228, 255, 0.48);
+    box-shadow: 0 32px 84px rgba(0,0,0,0.68), 0 0 56px rgba(42,138,255,0.20), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .cam-k { font-size: 14px; font-weight: 700; letter-spacing: 0.18em; color: #72E8FF; }
+  .cam-v { font-size: 90px; font-weight: 700; line-height: 1.04; margin-top: 10px; letter-spacing: -0.02em; }
+  .cam-u { font-size: 32px; font-weight: 700; color: #8AEFFF; margin-left: 6px; }
+  .cam-n { font-size: 25px; font-weight: 700; color: #FFFFFF; margin-top: 14px; }
+  .cam-d { font-size: 18.5px; color: rgba(204, 222, 248, 0.82); margin-top: 8px; line-height: 1.5; }
+  .bar-bg { width: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.09); margin-top: 20px; overflow: hidden; }
+  .bar-fg { height: 100%; border-radius: 2px; background: linear-gradient(90deg, #327DFF, #62F2FF); width: 0%; }
+
+  /* ===== ACT 5A: DEDICATED MULTI-SCREEN COLLABORATION (3D LAPTOP + PHONE MIRROR + TABLET EXTEND!) ===== */
+  #s5a { display: flex; align-items: center; justify-content: space-between; padding: 0 92px; }
+  .collab-stage {
+    position: relative; width: 830px; height: 640px;
+    display: flex; align-items: center; justify-content: center; perspective: 1800px;
+  }
+  /* Sleek Dark-Titanium 3D Laptop Frame */
+  .dev-laptop {
+    position: relative; width: 610px; height: 390px; border-radius: 22px;
+    background: linear-gradient(155deg, rgba(24,38,68,0.88), rgba(8,14,28,0.95));
+    border: 2px solid rgba(152, 212, 255, 0.34);
+    box-shadow: 0 46px 120px rgba(0,0,0,0.86), inset 0 1px 0 rgba(255,255,255,0.28);
+    padding: 18px; transform-style: preserve-3d;
+    margin-right: 170px; margin-bottom: 40px;
+  }
+  .dev-top-bar { display: flex; align-items: center; justify-content: space-between; padding: 0 6px 12px; border-bottom: 1px solid rgba(140,200,255,0.14); }
+  .dev-dots { display: flex; gap: 7px; }
+  .dev-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; background: rgba(150,210,255,0.35); }
+  .dev-label { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #7EEBFF; }
+  .dev-desktop {
+    position: relative; height: 320px; margin-top: 12px; border-radius: 14px;
+    background: radial-gradient(circle at 25% 30%, rgba(44,122,255,0.22), rgba(6,12,26,0.92));
+    border: 1px solid rgba(120,196,255,0.14); overflow: hidden;
+  }
+  /* Live Phone Mirror Window inside Laptop */
+  .phone-mirror {
+    position: absolute; left: 26px; top: 24px; width: 146px; height: 270px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(32,68,140,0.75), rgba(10,18,38,0.94));
+    border: 1.5px solid rgba(110, 224, 255, 0.54);
+    box-shadow: 0 18px 46px rgba(0,0,0,0.65), 0 0 28px rgba(48,158,255,0.28);
+    padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .pm-head { font-size: 11px; font-weight: 700; color: #8AEFFF; letter-spacing: 0.08em; text-align: center; }
+  .pm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .pm-app { height: 42px; border-radius: 10px; background: rgba(255,255,255,0.10); border: 1px solid rgba(160,220,255,0.20); }
+  .pm-app.hi { background: linear-gradient(135deg, rgba(44,132,255,0.55), rgba(68,230,255,0.40)); }
+  .pm-bar { height: 26px; border-radius: 8px; background: rgba(84,224,255,0.16); font-size: 11px; font-weight: 700; color: #D8F4FF; display: flex; align-items: center; justify-content: center; }
+
+  /* Second PC App Window inside Laptop */
+  .pc-doc {
+    position: absolute; right: 24px; top: 34px; width: 340px; height: 245px; border-radius: 14px;
+    background: rgba(16, 26, 48, 0.72); border: 1px solid rgba(154,210,255,0.22);
+    padding: 18px;
+  }
+  .pc-doc-t { font-size: 14px; font-weight: 700; color: #DCEEFF; }
+  .pc-doc-l { height: 8px; border-radius: 4px; background: rgba(160,210,255,0.16); margin-top: 12px; }
+  .pc-drop-zone {
+    margin-top: 26px; height: 108px; border-radius: 12px;
+    border: 1.5px dashed rgba(94, 224, 255, 0.45); background: rgba(42,130,255,0.10);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #8AEFFF;
+  }
+
+  /* Animated Flying File Pill dragged from Phone -> PC! */
+  #dragFilePill {
+    position: absolute; left: 96px; top: 150px; z-index: 8;
+    padding: 8px 16px; border-radius: 12px;
+    background: linear-gradient(135deg, #2575FF, #38E4FF);
+    color: #FFFFFF; font-size: 13px; font-weight: 700;
+    box-shadow: 0 12px 32px rgba(42, 152, 255, 0.65);
+  }
+
+  /* Floating Wireless Tablet Extended Screen beside Laptop! */
+  .dev-tablet {
+    position: absolute; right: 20px; bottom: 85px; width: 280px; height: 200px; border-radius: 20px;
+    background: linear-gradient(150deg, rgba(28,48,92,0.88), rgba(8,16,34,0.95));
+    border: 2px solid rgba(114, 230, 255, 0.56);
+    box-shadow: 0 36px 90px rgba(0,0,0,0.82), 0 0 48px rgba(48,158,255,0.28);
+    padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .tab-tag { font-size: 13px; font-weight: 700; color: #70EEFF; letter-spacing: 0.08em; }
+  .tab-body {
+    flex: 1; margin-top: 10px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(44,120,255,0.22), rgba(110,72,255,0.18));
+    border: 1px solid rgba(145,214,255,0.22);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .tab-big { font-size: 22px; font-weight: 700; color: #FFFFFF; }
+  .tab-sub { font-size: 13px; color: #B4E4FF; }
+
+  /* Animated Seamless Mouse Cursor gliding across Laptop -> Tablet! */
+  #crossCursor {
+    position: absolute; left: 480px; top: 340px; z-index: 16; pointer-events: none;
+    filter: drop-shadow(0 0 12px #58EEFF);
+  }
+  .collab-pill {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+    padding: 12px 26px; border-radius: 999px; font-size: 18px; font-weight: 600; color: #9CEEFF;
+    white-space: nowrap;
+  }
+
+  /* ===== ACT 5B: DEDICATED DUAL-CHANNEL HUAWEI SHARE ===== */
+  #s5 { display: flex; align-items: center; justify-content: space-between; padding: 0 96px; }
+  .s5-left {
+    position: relative; width: 780px; height: 680px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; perspective: 1600px;
+  }
+  .s5-ring { position: absolute; border-radius: 50%; border: 1.4px solid rgba(102, 224, 255, 0.24); }
+  .s5-img {
+    position: relative; z-index: 3; width: 740px; border-radius: 22px;
+    box-shadow: 0 46px 120px rgba(0,0,0,0.86), 0 0 0 1px rgba(154,218,255,0.28), 0 0 70px rgba(34,126,255,0.18);
+  }
+  .cc-toggle-pill {
+    position: relative; z-index: 5; margin-top: 26px;
+    display: inline-flex; align-items: center; gap: 18px;
+    padding: 13px 26px; border-radius: 999px;
+  }
+  .cc-t-lbl { font-size: 19px; font-weight: 700; color: #EAF5FF; }
+  .cc-t-st  { font-size: 16.5px; font-weight: 600; color: #72EEFF; }
+  .cc-sw {
+    width: 58px; height: 30px; border-radius: 999px; padding: 3px;
+    background: #1B2C4E; border: 1px solid rgba(154,214,255,0.32);
+    display: flex; align-items: center;
+  }
+  .cc-knob { width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,0.45); }
+
+  .s5-right { width: 850px; }
+  .s5-h1 { font-size: 76px; font-weight: 700; line-height: 1.12; margin-top: 18px; }
+  .s5-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 30px; }
+  .s5-card { border-radius: 22px; padding: 26px 26px; }
+  .s5-ct { font-size: 23px; font-weight: 700; color: #FFFFFF; }
+  .s5-cp { font-size: 18.5px; color: rgba(204, 224, 248, 0.82); margin-top: 8px; line-height: 1.52; }
+  .share-list { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+  .share-row { display: flex; align-items: flex-start; gap: 20px; border-radius: 22px; padding: 24px 26px; }
+  .share-idx {
+    width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; margin-top: 2px;
+    background: rgba(82, 224, 255, 0.14); border: 1px solid rgba(112, 232, 255, 0.38);
+    color: #6CEEFF; font-size: 20px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ===== ACT 6: 4 MAJOR NIC BRANDS (PURE MINIMALIST LUXURY) ===== */
+  #s6 { display: flex; flex-direction: column; justify-content: center; padding: 0 96px; }
+  .s6-head { display: flex; align-items: flex-end; justify-content: space-between; }
+  .s6-h1 { font-size: 84px; font-weight: 700; line-height: 1.12; margin-top: 18px; }
+  .s6-desc { font-size: 23px; color: rgba(204, 224, 250, 0.82); max-width: 650px; text-align: right; line-height: 1.55; }
+  .brand-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+  .brand-card {
+    border-radius: 26px; padding: 36px 28px 34px; min-height: 300px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .brand-en { font-size: 15.5px; font-weight: 700; letter-spacing: 0.18em; color: #6CE6FF; }
+  .brand-cn { font-size: 44px; font-weight: 700; color: #FFFFFF; margin-top: 8px; }
+  .brand-pill {
+    display: inline-block; align-self: flex-start;
+    margin-top: 14px; padding: 5px 14px; border-radius: 999px;
+    background: rgba(84, 212, 255, 0.12); border: 1px solid rgba(112, 224, 255, 0.30);
+    font-size: 16px; font-weight: 700; color: #A8F2FF;
+  }
+  .brand-note { font-size: 19px; color: rgba(208, 226, 250, 0.82); margin-top: 22px; line-height: 1.56; }
+  .bonus-bar {
+    margin-top: 38px; align-self: center; padding: 14px 34px; border-radius: 999px;
+    font-size: 19.5px; font-weight: 600; color: #DCEEFF;
+  }
+  .bonus-bar span { color: #68EEFF; font-weight: 700; }
+
+  /* ===== ACT 7: BUILDUP & 1-BEAT SILENCE ===== */
+  #s7 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .s7-word {
+    position: absolute; font-size: 112px; font-weight: 700; letter-spacing: 0.05em;
+    color: #FFFFFF; text-shadow: 0 0 65px rgba(72, 200, 255, 0.65);
+    opacity: 0;
+  }
+  #laserBeam {
+    position: absolute; left: 50%; top: 50%; height: 3px; width: 0;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(90deg, transparent, #62F0FF, #FFFFFF, #62F0FF, transparent);
+    box-shadow: 0 0 36px 6px rgba(76, 232, 255, 0.85);
+    border-radius: 4px; opacity: 0;
+  }
+
+  /* ===== ACT 8: CLIMAX 1 — ROADMAP 1.0 -> 1.1 -> 2.0 -> X.0 ===== */
+  #s8 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 80px; }
+  .s8-title { font-size: 96px; font-weight: 700; line-height: 1.12; margin-top: 18px; }
+  .s8-sub {
+    font-size: 27px; font-weight: 600; color: #EAF6FF; margin-top: 18px;
+    padding: 12px 34px; border-radius: 999px;
+  }
+  .s8-sub strong { color: #64EEFF; }
+  .road-wrap { display: flex; align-items: stretch; justify-content: center; gap: 22px; margin-top: 48px; width: 1680px; }
+  .road-node { flex: 1; padding: 34px 24px; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .road-node.base11 {
+    background: linear-gradient(145deg, rgba(38, 120, 255, 0.36), rgba(44, 210, 238, 0.22));
+    border: 1.8px solid rgba(118, 238, 255, 0.78);
+    box-shadow: 0 0 65px rgba(45, 148, 255, 0.40), inset 0 1px 0 rgba(255,255,255,0.40);
+  }
+  .road-node.next20 {
+    background: linear-gradient(145deg, rgba(56, 88, 245, 0.28), rgba(34, 168, 248, 0.16));
+    border: 1.5px solid rgba(126, 202, 255, 0.56);
+    box-shadow: 0 0 40px rgba(56, 118, 255, 0.28);
+  }
+  .road-node.nextX {
+    background: linear-gradient(145deg, rgba(126, 72, 248, 0.28), rgba(40, 218, 248, 0.14));
+    border: 1.5px solid rgba(182, 146, 255, 0.56);
+    box-shadow: 0 0 42px rgba(132, 82, 255, 0.28);
+  }
+  .road-badge { font-size: 15.5px; font-weight: 700; letter-spacing: 0.06em; padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,0.10); color: #D4EFFF; }
+  .road-node.base11 .road-badge { background: rgba(94, 238, 255, 0.22); color: #FFFFFF; }
+  .road-ver { font-size: 68px; font-weight: 700; color: #FFFFFF; line-height: 1.1; margin-top: 14px; }
+  .road-name { font-size: 25px; font-weight: 700; color: #FFFFFF; margin-top: 8px; }
+  .road-desc { font-size: 18px; color: rgba(212, 232, 255, 0.80); margin-top: 8px; }
+  .road-arrow { display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; color: #62E8FF; }
+  .no1x-stamp { margin-top: 28px; font-size: 20px; font-weight: 700; letter-spacing: 0.08em; color: #8EEAFF; }
+
+  /* ===== ACT 9: FAKE-OUT END CARD ===== */
+  #s9 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .s9-icon { width: 172px; height: 172px; border-radius: 42px; filter: drop-shadow(0 24px 70px rgba(46, 140, 255, 0.62)); margin-bottom: 24px; }
+  .s9-title { font-size: 102px; font-weight: 700; line-height: 1.08; }
+  .s9-slogan { font-size: 40px; font-weight: 600; color: #FFFFFF; letter-spacing: 0.18em; margin-top: 16px; }
+  .s9-slogan span { color: #5CEEFF; }
+  .s9-badges { display: flex; gap: 18px; margin-top: 38px; }
+  .s9-badge { padding: 12px 26px; border-radius: 999px; font-size: 21px; font-weight: 600; color: #E4F4FF; }
+
+  /* ===== ACT 10: POST-CREDITS TWIST & UNEXPECTED 3D GITHUB KILL-SHOT ===== */
+  #s10 { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .twist-line { position: absolute; font-size: 82px; font-weight: 700; letter-spacing: 0.12em; color: #E8F6FF; text-shadow: 0 0 48px rgba(74, 216, 255, 0.65); opacity: 0; }
+  #killWrap { display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; perspective: 1400px; }
+  .gh-3d-wrap {
+    width: 176px; height: 176px; border-radius: 44px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(44,132,255,0.14));
+    border: 1.8px solid rgba(132, 232, 255, 0.62);
+    box-shadow: 0 0 95px rgba(52, 158, 255, 0.52), 0 30px 70px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.48);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px; transform-style: preserve-3d;
+  }
+  .s10-title { font-size: 102px; font-weight: 700; line-height: 1.1; margin-top: 16px; }
+  .s10-sub { font-size: 30px; color: rgba(226, 240, 255, 0.90); margin-top: 16px; font-weight: 500; }
+  .s10-sub span { color: #68F2FF; font-weight: 700; }
+  .s10-chips { display: flex; gap: 18px; margin-top: 34px; }
+  .s10-chip { padding: 13px 28px; border-radius: 999px; font-size: 21px; font-weight: 600; color: #FFFFFF; }
+  .s10-kick { margin-top: 28px; font-size: 26px; font-weight: 700; letter-spacing: 0.20em; color: #86F4FF; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="glCanvas" width="1920" height="1080"></canvas>
+  <canvas id="fxCanvas" width="1920" height="1080"></canvas>
+
+  <!-- ACT 0: SURPRISE CINEMA OPENING HOOK (0.00 - 3.58s) -->
+  <section id="s0" class="scene">
+    <div class="s0-kicker" id="s0Kick">FLOW 1.1 · SYSTEM LAUNCH FILM</div>
+    <div class="s0-line" id="s0L1">非华为电脑，只能眼馋？</div>
+    <div class="s0-line" id="s0L2">改配置、跑黑窗、录屏糊成马赛克？</div>
+    <div class="s0-line" id="s0L3">连上就掉线，后台还狂吃内存？</div>
+    <div class="s0-line grad-platinum" id="s0L4" style="font-size:112px;">这一次，彻底改写规则。</div>
+  </section>
+
+  <!-- ACT 1: PURE LUXURY BRAND HERO (3.58 - 8.96s) -->
+  <section id="s1" class="scene">
+    <div class="s1-icon-wrap" id="s1IconWrap">
+      <img class="s1-icon" src="assets/FlowBrand.png" alt="Flow" />
+    </div>
+    <div class="pill" id="s1Pill" style="margin-top:24px;"><span class="dot-live"></span><span>OPEN COMPATIBILITY PROJECT · 2026</span></div>
+    <h1 class="s1-title grad-platinum" id="s1Title">流光 · FLOW 1.1</h1>
+    <div class="s1-sub" id="s1Sub">1.0 底座 · <span>全面焕新</span></div>
+    <div class="s1-mini" id="s1Mini">26 项底层自研增强 · 设备之间，自在协同</div>
+    <div class="footnote">
+      独立个人开源学习研究项目 · 适配 HarmonyOS 生态跨设备协同体验 · 与华为技术有限公司无隶属、授权或背书关系
+    </div>
+  </section>
+
+  <!-- ACT 2: LIVE 2-STAGE DIRECT INSTALL SHOWCASE (8.96 - 14.33s) -->
+  <section id="s2" class="scene">
+    <div class="left-col" id="s2Left">
+      <div class="pill"><span class="dot-live"></span><span>01 · 极简直装体验</span></div>
+      <h2 class="sec-h1 grad-platinum">零配置，<br/>直装即用。</h2>
+      <p class="sec-sub">不改 BIOS、不碰注册表、不弹黑色脚本窗——全新 Windows 电脑下载双击，装完立刻开用。</p>
+      <div class="sec-tags">
+        <div class="sec-tag ti-card">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#62ECFF" stroke-width="2.3"><path d="M12 3l2.2 6.2L20.5 12l-6.3 2.8L12 21l-2.2-6.2L3.5 12l6.3-2.8L12 3z"/></svg>
+          <span>安装包瘦身 25 MB · 装机提速告别等待</span>
+        </div>
+        <div class="sec-tag ti-card">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="#62ECFF"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+          <span>无边框流光向导 · 运行库预检透明安心</span>
+        </div>
+      </div>
+    </div>
+    <div class="stage-3d">
+      <div class="ui-win" id="instWin1">
+        <img src="assets/setup_home.png" alt="Install Home" />
+        <div id="clickRipple"></div>
+        <div class="sheen" id="instSheen1"></div>
+      </div>
+      <div class="ui-win" id="instWin2" style="opacity:0;">
+        <img src="assets/setup_working.png" alt="Installing" />
+        <div class="sheen" id="instSheen2"></div>
+      </div>
+      <div class="live-pill" id="instBadge">STEP 01 · 一键点击，零配置自动直装</div>
+    </div>
+  </section>
+
+  <!-- ACT 3: 3-WINDOW 3D PARALLAX MAINTENANCE FAN-OUT (14.33 - 19.70s) -->
+  <section id="s3" class="scene">
+    <div class="left-col" id="s3Left">
+      <div class="pill"><span class="dot-live"></span><span>02 · 原生流光维护中心 &amp; 弹窗拦截 v2</span></div>
+      <h2 class="sec-h1 grad-platinum">告别黑窗，<br/>静默守护。</h2>
+      <p class="sec-sub">自研图形化桌面控制台，体检、提速、切通道一屏直达；同步升级 PopupGuard v2，广告弹窗静默拦截不误杀。</p>
+      <div class="sec-tags">
+        <div class="sec-tag ti-card">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#62ECFF" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>后台直降 50 MB · 五大管理页与诊断包一屏直达</span>
+        </div>
+        <div class="sec-tag ti-card">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#5EEAD4" stroke-width="2.2"><path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>PopupGuard v2 弹窗拦截 · 硬盾防误杀 / 静默零打扰</span>
+        </div>
+      </div>
+    </div>
+    <div class="stage-3d">
+      <div class="fan-card" id="fanPerf"><img src="assets/flow_maint_perf.png" alt="Perf" /></div>
+      <div class="fan-card" id="fanShare"><img src="assets/flow_maint_share.png" alt="Share" /></div>
+      <div class="fan-card" id="fanMain">
+        <img src="assets/flow_maint_overview.png" alt="Overview" />
+        <div class="sheen" id="maintSheen"></div>
+      </div>
+      <div class="shield-hud" id="popupShieldHud">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#67F9D4" stroke-width="2.2">
+          <path d="M12 2L4 5v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V5l-8-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <div>
+          <div class="shield-hud-t">PopupGuard v2 · 静默拦截已就绪</div>
+          <div class="shield-hud-s">硬白名单保护管家与协同 · 无锁低占用 · 联动官方规则</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4: 4K 120FPS 100Mbps CINEMA RECORDING BREAKTHROUGH (19.70 - 28.66s) -->
+  <section id="s4" class="scene">
+    <div class="vf-corner vf-tl"></div>
+    <div class="vf-corner vf-tr"></div>
+    <div class="vf-corner vf-bl"></div>
+    <div class="vf-corner vf-br"></div>
+
+    <div class="cam-hud-top" id="camHudTop">
+      <div class="pill"><span class="dot-rec" id="recDot"></span><span>REC · 03 · 突破原厂录屏限制</span></div>
+      <div class="cam-tc" id="camTc">4K UHD · 120P · 100M &nbsp;|&nbsp; 00:00:00:000</div>
+    </div>
+
+    <div class="cam-hero" id="camHero">
+      <h2 class="cam-h1 grad-platinum">录屏枷锁，彻底击碎。</h2>
+      <p class="cam-sub">重构级原生硬件录屏引擎，全面突破原厂分辨率、帧率与码率上限</p>
+    </div>
+
+    <div class="cam-specs">
+      <div class="cam-card ti-card" id="rc1">
+        <div class="cam-k">ULTRA HD RESOLUTION</div>
+        <div class="cam-v grad-platinum">4K<span class="cam-u">超清</span></div>
+        <div class="cam-n">原生超清 · 超分增强</div>
+        <div class="cam-d">最高直出 3840 × 2160 画质，图表与游戏画面纤毫毕现。</div>
+        <div class="bar-bg"><div class="bar-fg" id="rb1"></div></div>
+      </div>
+      <div class="cam-card ti-card mid" id="rc2">
+        <div class="cam-k">PRO FRAME RATE</div>
+        <div class="cam-v grad-cinema"><span id="v120">120</span><span class="cam-u">FPS</span></div>
+        <div class="cam-n">电竞级恒定高帧率</div>
+        <div class="cam-d">冲破原厂低帧限制，恒定帧率不撕裂，高速画面丝滑到底。</div>
+        <div class="bar-bg"><div class="bar-fg" id="rb2"></div></div>
+      </div>
+      <div class="cam-card ti-card" id="rc3">
+        <div class="cam-k">MASTER BITRATE</div>
+        <div class="cam-v grad-platinum"><span id="v100">100</span><span class="cam-u">Mbps</span></div>
+        <div class="cam-n">母带级超高码率</div>
+        <div class="cam-d">最高 100 Mbps 澎湃码率留存细节，剪辑直出更清晰。</div>
+        <div class="bar-bg"><div class="bar-fg" id="rb3"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 5A: DEDICATED MULTI-SCREEN COLLABORATION (28.66 - 34.03s) -->
+  <section id="s5a" class="scene">
+    <div class="collab-stage">
+      <div class="dev-laptop" id="devLaptop">
+        <div class="dev-top-bar">
+          <div class="dev-dots"><i></i><i></i><i></i></div>
+          <div class="dev-label">MULTI-SCREEN COLLABORATION · 多屏协同</div>
+        </div>
+        <div class="dev-desktop">
+          <div class="phone-mirror">
+            <div class="pm-head">手机实时镜像</div>
+            <div class="pm-grid">
+              <div class="pm-app hi"></div><div class="pm-app"></div>
+              <div class="pm-app"></div><div class="pm-app hi"></div>
+            </div>
+            <div class="pm-bar">多窗并行 · 键鼠直控</div>
+          </div>
+          <div class="pc-doc">
+            <div class="pc-doc-t">Windows 桌面工作区</div>
+            <div class="pc-doc-l" style="width:82%;"></div>
+            <div class="pc-doc-l" style="width:60%;"></div>
+            <div class="pc-drop-zone" id="dropZone">跨端文件拖拽 · 秒传直达</div>
+          </div>
+          <div id="dragFilePill">4K_Demo.mp4</div>
+        </div>
+      </div>
+
+      <div class="dev-tablet" id="devTablet">
+        <div class="tab-tag">● WIRELESS EXTEND · 无线扩展屏</div>
+        <div class="tab-body">
+          <div class="tab-big">平板高刷副屏</div>
+          <div class="tab-sub">独显绕过 · 防光标回弹</div>
+        </div>
+      </div>
+
+      <svg id="crossCursor" viewBox="0 0 28 28" width="32" height="32">
+        <path d="M4 3l19 10-8 2.5L11.5 24 4 3z" fill="#FFFFFF" stroke="#2C82FF" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
+
+      <div class="collab-pill ti-card">手机多窗控屏 · 跨端拖拽文件 · 平板无线副屏</div>
+    </div>
+
+    <div class="s5-right">
+      <div class="pill"><span class="dot-live"></span><span>04 · 全能多屏协同</span></div>
+      <h2 class="s5-h1 grad-platinum">手机平板电脑，<br/>融为一体。</h2>
+      <div class="s5-grid">
+        <div class="s5-card ti-card" id="ca1">
+          <div class="s5-ct">电脑直接控手机</div>
+          <div class="s5-cp">手机画面低延迟投屏桌面，支持多窗并行、键鼠直控与文件一拖即传。</div>
+        </div>
+        <div class="s5-card ti-card" id="ca2">
+          <div class="s5-ct">游戏本畅连平板副屏</div>
+          <div class="s5-cp">突破独显笔记本连平板扩展屏黑屏与光标乱跳，秒变无线高刷副屏。</div>
+        </div>
+        <div class="s5-card ti-card" id="ca3">
+          <div class="s5-ct">合盖休眠不断线</div>
+          <div class="s5-cp">电脑睡醒自动恢复协同连接，宿舍校园网与办公内网自动放行更省心。</div>
+        </div>
+        <div class="s5-card ti-card" id="ca4">
+          <div class="s5-ct">一机一码 · 拒绝撞车</div>
+          <div class="s5-cp">生成专属本机协同身份，根治靠近搜不到设备与配对认证失败顽疾。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 5B: DEDICATED DUAL-CHANNEL HUAWEI SHARE (34.03 - 39.40s) -->
+  <section id="s5" class="scene">
+    <div class="s5-left">
+      <div class="s5-ring" id="s5R1" style="width:420px;height:420px;"></div>
+      <div class="s5-ring" id="s5R2" style="width:590px;height:590px;"></div>
+      <img class="s5-img" id="s5Img" src="assets/flow_share_live.png" alt="Share UI" />
+      <div class="cc-toggle-pill ti-card" id="ccPill">
+        <span class="cc-t-lbl">控制中心 · 华为分享</span>
+        <div class="cc-sw" id="ccSw"><div class="cc-knob" id="ccKnob"></div></div>
+        <span class="cc-t-st" id="ccSt">实时双向联动</span>
+      </div>
+    </div>
+    <div class="s5-right">
+      <div class="pill"><span class="dot-live"></span><span>05 · 智能双通道华为分享</span></div>
+      <h2 class="s5-h1 grad-platinum">原生优先，<br/>无感兜底。</h2>
+      <div class="share-list">
+        <div class="share-row ti-card" id="c51">
+          <div class="share-idx">01</div>
+          <div>
+            <div class="s5-ct">原生硬件通道优先直连</div>
+            <div class="s5-cp">拒绝僵化硬件白名单，支持的设备直接走原厂高速近场通道，极速传文件。</div>
+          </div>
+        </div>
+        <div class="share-row ti-card" id="c52">
+          <div class="share-idx">02</div>
+          <div>
+            <div class="s5-ct">受限或老旧网卡自动兜底</div>
+            <div class="s5-cp">底层实测受限时自动无缝切换局域网高速互传，让更多机型也能轻松传文件。</div>
+          </div>
+        </div>
+        <div class="share-row ti-card" id="c53">
+          <div class="share-idx">03</div>
+          <div>
+            <div class="s5-ct">1:1 高清界面 · 控制中心双向联动</div>
+            <div class="s5-cp">清晰锐利中文交互，与控制中心快捷开关毫秒同步，传完随手一关即休眠零占用。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 6: 4 MAJOR NIC BRANDS (PURE MINIMALIST LUXURY) (39.40 - 46.57s) -->
+  <section id="s6" class="scene">
+    <div class="s6-head" id="s6Head">
+      <div>
+        <div class="pill"><span class="dot-live"></span><span>06 · 多品牌多网卡大量深度适配</span></div>
+        <h2 class="s6-h1 grad-platinum">广泛适配，多网卡畅连。</h2>
+      </div>
+      <p class="s6-desc">面向四大主流品牌开展大量实机适配与底层调优<br/>覆盖市面上大部分主流笔记本与台式机无线网卡</p>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-card ti-card" id="bc1">
+        <div>
+          <div class="brand-en">INTEL</div>
+          <div class="brand-cn">英特尔</div>
+          <div class="brand-pill">大量主流型号适配</div>
+        </div>
+        <div class="brand-note">覆盖大部分主流 Wi-Fi 6 / 6E / 7 无线与蓝牙网卡，大幅拓宽连接与广播支持。</div>
+      </div>
+      <div class="brand-card ti-card" id="bc2">
+        <div>
+          <div class="brand-en">QUALCOMM</div>
+          <div class="brand-cn">高通</div>
+          <div class="brand-pill">多款平台深度兼容</div>
+        </div>
+        <div class="brand-note">针对常见高通网卡重构发现与传输链路，大幅改善搜不到与配对难。</div>
+      </div>
+      <div class="brand-card ti-card" id="bc3">
+        <div>
+          <div class="brand-en">MEDIATEK</div>
+          <div class="brand-cn">联发科</div>
+          <div class="brand-pill">主流型号稳连调优</div>
+        </div>
+        <div class="brand-note">针对轻薄本与游戏本常见的多款联发科网卡专项优化，长时间协同更稳定。</div>
+      </div>
+      <div class="brand-card ti-card" id="bc4">
+        <div>
+          <div class="brand-en">REALTEK</div>
+          <div class="brand-cn">瑞昱</div>
+          <div class="brand-pill">多款主流芯片覆盖</div>
+        </div>
+        <div class="brand-note">面向大量常见瑞昱非原厂网卡做底层打磨，让更多普通机型畅享跨屏。</div>
+      </div>
+    </div>
+    <div class="bonus-bar ti-card" id="s6Bonus">更有 <span>智慧音频解锁 · 弹窗拦截防打扰 · 锁版防偷更 · 零改官方签名</span> 全程安心守护</div>
+  </section>
+
+  <!-- ACT 7: BUILDUP & 1-BEAT SILENCE (42.99 - 46.57s) -->
+  <section id="s7" class="scene">
+    <div class="s7-word" id="s7W1">1.0 奠定基石</div>
+    <div class="s7-word grad-platinum" id="s7W2">1.1 全面焕新</div>
+    <div class="s7-word grad-cinema" id="s7W3" style="font-size:102px;">而未来，才刚刚开始。</div>
+    <div id="laserBeam"></div>
+  </section>
+
+  <!-- ACT 8: CLIMAX 1 — ROADMAP 1.0 -> 1.1 -> 2.0 -> X.0 (46.57 - 51.94s) -->
+  <section id="s8" class="scene">
+    <div class="pill" id="s8Pill"><span class="dot-live"></span><span>OFFICIAL ROADMAP · 终极架构官宣</span></div>
+    <h2 class="s8-title grad-cinema" id="s8Title">1.1 · 1.0 的底座焕新</h2>
+    <div class="s8-sub ti-card" id="s8Sub">
+      1.0 与 1.1 同为底层底座版本 · <strong>未来无 1.x 更新计划</strong> · 全速奔赴下一代
+    </div>
+    <div class="road-wrap">
+      <div class="road-node ti-card" id="rn1">
+        <div class="road-badge">底座版本</div>
+        <div class="road-ver">1.0</div>
+        <div class="road-name">初代底座</div>
+        <div class="road-desc">跨硬件协同奠基</div>
+      </div>
+      <div class="road-arrow" id="ra1">→</div>
+      <div class="road-node base11" id="rn2">
+        <div class="road-badge">底座焕新 · 当前正式版</div>
+        <div class="road-ver">1.1</div>
+        <div class="road-name">底座全面焕新</div>
+        <div class="road-desc">底座收官 · 稳连基石</div>
+      </div>
+      <div class="road-arrow" id="ra2">→</div>
+      <div class="road-node next20" id="rn3">
+        <div class="road-badge">唯一正式续作</div>
+        <div class="road-ver grad-platinum">2.0</div>
+        <div class="road-name">次世代演进</div>
+        <div class="road-desc">基于底座全面跃迁</div>
+      </div>
+      <div class="road-arrow" id="ra3">→</div>
+      <div class="road-node nextX" id="rn4">
+        <div class="road-badge">未来探索</div>
+        <div class="road-ver grad-cinema">X.0</div>
+        <div class="road-name">无限可能</div>
+        <div class="road-desc">下一代生态边界</div>
+      </div>
+    </div>
+    <div class="no1x-stamp" id="s8Stamp">NO MORE 1.x · 1.0 与 1.1 筑牢底座，直接迈入 2.0 与 X.0 时代</div>
+    <div class="footnote">
+      免责声明：本项目为独立个人开源学习研究项目，与华为技术有限公司无隶属、授权或背书关系；仅供个人非商业学习研究，禁止二次打包与商用传播。
+    </div>
+  </section>
+
+  <!-- ACT 9: FAKE-OUT END CARD -> FADES TO PITCH BLACK & SILENCE! (51.94 - 57.31s) -->
+  <section id="s9" class="scene">
+    <img class="s9-icon" id="s9Icon" src="assets/FlowBrand.png" alt="Flow 1.1" />
+    <h1 class="s9-title grad-platinum" id="s9Title">流光 · FLOW 1.1</h1>
+    <div class="s9-slogan" id="s9Slogan">底座已成 · <span>2.0 见</span></div>
+    <div class="s9-badges" id="s9Badges">
+      <span class="s9-badge ti-card">1.0 / 1.1 底座焕新</span>
+      <span class="s9-badge ti-card">无 1.x · 直通 2.0 / X.0</span>
+      <span class="s9-badge ti-card">零改官方签名</span>
+    </div>
+    <div class="footnote">
+      免责声明：本项目为独立个人开源学习研究项目，与华为技术有限公司无隶属、授权或背书关系；仅供个人非商业学习研究，禁止二次打包与商用传播。
+    </div>
+  </section>
+
+  <!-- ACT 10: POST-CREDITS TWIST & UNEXPECTED 3D GITHUB KILL-SHOT (57.31 - 68.06s) -->
+  <section id="s10" class="scene">
+    <div class="twist-line" id="tw1">等一下……</div>
+    <div class="twist-line grad-platinum" id="tw2" style="font-size:90px;">还有一个压轴秘密。</div>
+    <div id="killWrap">
+      <div class="gh-3d-wrap" id="s10Gh">
+        <svg viewBox="0 0 24 24" width="96" height="96" fill="#FFFFFF">
+          <path d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.05-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.3 0 .32.22.7.83.58C20.57 22.1 24 17.6 24 12.3 24 5.67 18.63 0.3 12 0.3z"/>
+        </svg>
+      </div>
+      <div class="pill" id="s10Pill"><span class="dot-live"></span><span>ONE MORE THING · 压轴绝杀</span></div>
+      <h2 class="s10-title grad-cinema" id="s10Title">核心组件 · GitHub 全量开源</h2>
+      <p class="s10-sub" id="s10Sub">全部自研核心组件全面公开 · <span>拒绝黑盒</span> · 欢迎共建 2.0 &amp; X.0</p>
+      <div class="s10-chips">
+        <div class="s10-chip ti-card" id="oc1">4K120 录屏引擎</div>
+        <div class="s10-chip ti-card" id="oc2">多网卡适配组件</div>
+        <div class="s10-chip ti-card" id="oc3">双通道互传与维护中心</div>
+        <div class="s10-chip ti-card" id="oc4">纯内存无改守护</div>
+      </div>
+      <div class="s10-kick" id="s10Kick">代码全开 · 我们 GitHub 见</div>
+    </div>
+    <div class="footnote" id="s10Foot" style="opacity:0;bottom:74px;">
+      免责声明：本项目为独立个人开源学习研究项目，与华为技术有限公司无隶属、授权或背书关系；仅供个人非商业学习研究，禁止二次打包与商用传播。
+    </div>
+  </section>
+
+  <div id="anamorphicFlare"></div>
+  <div id="vignette"></div>
+  <div id="lbTop" class="letterbox"></div>
+  <div id="lbBot" class="letterbox"></div>
+  <div id="softGlow"></div>
+</div>
+
+<script>
+const BPM = 134.0;
+const BEAT = 60.0 / BPM;
+const BAR = BEAT * 4.0;
+const DURATION = 40.0 * BAR; // 71.6418s exact!
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const prog = (t, a, b) => clamp((t - a) / Math.max(0.0001, b - a));
+const easeOutExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const easeOutBack = x => {
+  const c1 = 1.48, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+
+// =========================================================================
+// LAYER 1: REAL-TIME WebGL2 FLAGSHIP LIQUID SILK AURORA SHADER
+// Authentic Apple macOS / HarmonyOS NEXT / HyperOS dark velvet fluid light!
+// =========================================================================
+const glCanvas = document.getElementById('glCanvas');
+const gl = glCanvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true })
+        || glCanvas.getContext('webgl',  { antialias: true, preserveDrawingBuffer: true });
+let glProg = null, uTime, uEnergy, uPulse, uMode, uBlackout;
+
+if (gl) {
+  const vsSrc = `
+    attribute vec2 aPos;
+    varying vec2 vUv;
+    void main() {
+      vUv = aPos * 0.5 + 0.5;
+      gl_Position = vec4(aPos, 0.0, 1.0);
+    }`;
+  const fsSrc = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform float uTime;
+    uniform float uEnergy;
+    uniform float uPulse;
+    uniform float uMode;      // 0: sapphire silk, 1: cinema 4k120 indigo-crimson, 2: violet-cyan climax
+    uniform float uBlackout;
+
+    // Smooth domain-warped liquid light silk waves (inspired by Apple Pro & HarmonyOS NEXT wallpapers)
+    float waveField(vec2 p, float t) {
+      vec2 q = p;
+      q.x += 0.34 * sin(q.y * 2.2 + t * 0.42);
+      q.y += 0.28 * cos(q.x * 2.0 - t * 0.36);
+      q.x += 0.18 * sin(q.y * 4.4 - t * 0.58);
+      q.y += 0.16 * cos(q.x * 3.8 + t * 0.48);
+      float s1 = sin(q.x * 2.4 + q.y * 1.9 + t * 0.55);
+      float s2 = cos(q.x * 1.7 - q.y * 2.8 - t * 0.42);
+      return 0.5 + 0.5 * sin((s1 + s2) * 1.65);
+    }
+
+    void main() {
+      if (uBlackout > 0.5) {
+        gl_FragColor = vec4(0.008, 0.012, 0.028, 1.0);
+        return;
+      }
+      vec2 uv = vUv;
+      vec2 p = (uv - 0.5) * vec2(1.7778, 1.0);
+      float t = uTime * 0.85;
+
+      // Deep velvet obsidian base
+      vec3 col = vec3(0.012, 0.020, 0.048);
+
+      // Layered silky light caustics (ultra-velvety Apple / HarmonyOS silk curtain feel!)
+      float w1 = waveField(p * 1.10, t);
+      float w2 = waveField(p * 1.65 + vec2(1.2, -0.7), t * 1.10);
+      float ribbon = pow(clamp(1.0 - abs(w1 - 0.50) * 2.3, 0.0, 1.0), 2.2);
+      float silk   = pow(w2, 2.0) * 0.62;
+
+      // Mode-specific flagship dark studio color palettes
+      vec3 cSapphire = vec3(0.07, 0.28, 0.88);
+      vec3 cCyan     = vec3(0.12, 0.72, 0.94);
+      vec3 cViolet   = vec3(0.42, 0.20, 0.88);
+      vec3 cCrimson  = vec3(0.68, 0.14, 0.36);
+
+      vec3 primary = mix(cSapphire, cViolet, smoothstep(1.2, 2.0, uMode));
+      vec3 accent  = mix(cCyan, cCrimson, smoothstep(0.4, 1.0, uMode) * (1.0 - smoothstep(1.1, 1.8, uMode)) * 0.40);
+
+      // Soft radial spotlight focus from center-top
+      float spot = exp(-dot(p * vec2(0.85, 1.15), p * vec2(0.85, 1.15)) * 1.35);
+      float gain = (0.36 + uEnergy * 0.30 + uPulse * 0.14);
+
+      col += primary * (silk * 0.72 + spot * 0.30) * gain;
+      col += accent  * (ribbon * 0.42) * (0.42 + uEnergy * 0.38 + uPulse * 0.16);
+
+      // Subtle velvety specular sheen (never harsh contour lines!)
+      float ridge = pow(ribbon, 4.0) * 0.16 * (0.6 + uEnergy * 0.4);
+      col += vec3(0.68, 0.90, 1.0) * ridge;
+
+      // Gentle filmic dark tone-mapping
+      col = col / (1.0 + col * 0.35);
+      gl_FragColor = vec4(col, 1.0);
+    }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  glProg = gl.createProgram();
+  gl.attachShader(glProg, compile(gl.VERTEX_SHADER, vsSrc));
+  gl.attachShader(glProg, compile(gl.FRAGMENT_SHADER, fsSrc));
+  gl.linkProgram(glProg);
+  gl.useProgram(glProg);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(glProg, 'aPos');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  uTime = gl.getUniformLocation(glProg, 'uTime');
+  uEnergy = gl.getUniformLocation(glProg, 'uEnergy');
+  uPulse = gl.getUniformLocation(glProg, 'uPulse');
+  uMode = gl.getUniformLocation(glProg, 'uMode');
+  uBlackout = gl.getUniformLocation(glProg, 'uBlackout');
+}
+
+// =========================================================================
+// LAYER 2: PRECISION ARCHITECTURAL 3D VECTOR STUDIO (Zero Cheap Clipart!)
+// =========================================================================
+const fxCanvas = document.getElementById('fxCanvas');
+const ctx = fxCanvas.getContext('2d');
+const DROP_TIMES = [2*BAR, 11*BAR, 16*BAR, 19*BAR, 22*BAR, 28*BAR, 35*BAR];
+
+function rot3D(x, y, z, rx, ry, rz) {
+  const cy = Math.cos(ry), sy = Math.sin(ry);
+  let x1 = x * cy + z * sy, z1 = -x * sy + z * cy;
+  const cx = Math.cos(rx), sx = Math.sin(rx);
+  let y2 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+  const cz = Math.cos(rz), sz = Math.sin(rz);
+  return [x1 * cz - y2 * sz, x1 * sz + y2 * cz, z2];
+}
+function project3D(x, y, z, fov = 1150) {
+  const s = fov / (fov + z + 520);
+  return [960 + x * s, 540 + y * s, s];
+}
+
+const DUST = Array.from({ length: 60 }, (_, i) => ({
+  x: ((i * 257) % 1920), y: ((i * 193) % 1080),
+  r: 1.0 + (i % 4) * 0.8, vx: ((i % 7) - 3) * 6, vy: -7 - (i % 5) * 4,
+  a: 0.12 + (i % 4) * 0.08
+}));
+
+function drawArchitectural3D(t, energy, beatPulse, blackout, actMode) {
+  ctx.clearRect(0, 0, 1920, 1080);
+  if (blackout) return;
+
+  // 1. Subtle Floating Ambient Bokeh Dust
+  ctx.save();
+  for (const p of DUST) {
+    const x = (p.x + t * p.vx + 19200) % 1920;
+    const y = (p.y + t * p.vy + 10800) % 1080;
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, p.r * 3.0);
+    rg.addColorStop(0, `rgba(154, 232, 255, ${(p.a * (0.7 + beatPulse * 0.4)).toFixed(3)})`);
+    rg.addColorStop(1, 'rgba(154, 232, 255, 0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(x, y, p.r * 3.0, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+
+  // 2. Ultra-clean 3D Perspective Studio Horizon Floor (Subtle architectural depth!)
+  ctx.save();
+  const floorY = 415;
+  ctx.lineWidth = 1.0;
+  for (let gx = -10; gx <= 10; gx++) {
+    const x3 = gx * 240;
+    const [p0x, p0y] = project3D(x3, floorY, -80);
+    const [p1x, p1y] = project3D(x3 * 2.2, floorY, 1850);
+    ctx.strokeStyle = `rgba(130, 198, 255, ${(0.055 + energy * 0.035).toFixed(3)})`;
+    ctx.beginPath(); ctx.moveTo(p0x, p0y); ctx.lineTo(p1x, p1y); ctx.stroke();
+  }
+  const zOff = (t * 210) % 240;
+  for (let gz = 0; gz < 8; gz++) {
+    const z3 = gz * 240 - zOff;
+    if (z3 < -80) continue;
+    const [p0x, p0y] = project3D(-2600, floorY, z3);
+    const [p1x, p1y] = project3D(2600, floorY, z3);
+    ctx.strokeStyle = `rgba(130, 206, 255, ${(clamp(1 - z3 / 1700, 0.04, 1) * (0.075 + energy * 0.04)).toFixed(3)})`;
+    ctx.beginPath(); ctx.moveTo(p0x, p0y); ctx.lineTo(p1x, p1y); ctx.stroke();
+  }
+  ctx.restore();
+
+  // 3. Act-Specific Precision 3D Glass Rings / Optical Aperture / Wireless Waves!
+  ctx.save();
+  if (actMode === 'hero' || actMode === 'roadmap' || actMode === 'killshot') {
+    // Sleek 3D Tilted Refractive Gyro Rings (Apple Watch / HarmonyOS Core feel — zero messy wireframes!)
+    const rings = [
+      { r: 420 + beatPulse * 16, tx: 1.12, ty: t * 0.34, col: '116,232,255', w: 2.0 },
+      { r: 530 + beatPulse * 20, tx: 0.78, ty: -t * 0.26 + 1.2, col: actMode === 'killshot' ? '186,138,255' : '96,178,255', w: 1.4 },
+      { r: 640 + beatPulse * 12, tx: 1.32, ty: t * 0.18 + 2.4, col: '160,224,255', w: 1.0 }
+    ];
+    for (const rg of rings) {
+      ctx.beginPath();
+      for (let k = 0; k <= 90; k++) {
+        const a = (k / 90) * Math.PI * 2;
+        const [x, y, z] = rot3D(Math.cos(a) * rg.r, Math.sin(a) * rg.r, 0, rg.tx + Math.sin(t * 0.4) * 0.12, rg.ty, 0.2);
+        const [px, py] = project3D(x, y, z);
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = `rgba(${rg.col}, ${(0.22 + energy * 0.18).toFixed(3)})`;
+      ctx.lineWidth = rg.w;
+      ctx.stroke();
+    }
+  } else if (actMode === '4k120') {
+    // Precision Sony Cinema Line / Apple ProRes 3D Optical Precision Dial + Live 100Mbps Oscilloscope!
+    const cx = 960, cy = 440;
+    for (let ring = 0; ring < 2; ring++) {
+      const r = ring === 0 ? 310 + beatPulse * 10 : 375;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = ring === 0 ? 'rgba(116, 234, 255, 0.24)' : 'rgba(255, 84, 122, 0.18)';
+      ctx.lineWidth = ring === 0 ? 1.8 : 1.2;
+      ctx.stroke();
+    }
+    // 60 precision rotating optical degree ticks!
+    for (let k = 0; k < 60; k++) {
+      const ang = (k / 60) * Math.PI * 2 + t * 0.22;
+      const r0 = k % 5 === 0 ? 332 : 342;
+      const r1 = 356;
+      ctx.strokeStyle = k % 5 === 0 ? 'rgba(132, 238, 255, 0.42)' : 'rgba(132, 210, 255, 0.18)';
+      ctx.lineWidth = k % 5 === 0 ? 2.0 : 1.0;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+      ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+      ctx.stroke();
+    }
+    // Live silky 100 Mbps bitrate waveform oscilloscope across mid-lower canvas
+    ctx.beginPath();
+    for (let x = 92; x <= 1828; x += 6) {
+      const env = Math.sin(((x - 92) / 1736) * Math.PI);
+      const wave = Math.sin(x * 0.022 + t * 16) * 14 + Math.cos(x * 0.048 - t * 24) * 7;
+      const y = 636 + wave * env * (0.65 + beatPulse * 0.60);
+      if (x === 92) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(104, 238, 255, 0.42)';
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+  } else if (actMode === 'nics') {
+    // 3D Concentric Wireless Signal Pulse Rings radiating across the dark titanium floor!
+    for (let w = 0; w < 4; w++) {
+      const phase = ((t * 0.42 + w * 0.25) % 1);
+      const rRad = 120 + phase * 1150;
+      ctx.beginPath();
+      for (let k = 0; k <= 80; k++) {
+        const a = (k / 80) * Math.PI * 2;
+        const [px, py] = project3D(Math.cos(a) * rRad, floorY - 12, Math.sin(a) * rRad + 320);
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = `rgba(102, 232, 255, ${((1 - phase) * 0.34).toFixed(3)})`;
+      ctx.lineWidth = (1 - phase) * 3.0 + 0.8;
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  // 4. Clean Expanding Shockwave Halo on Musical Drops
+  for (const dt0 of DROP_TIMES) {
+    const dt = t - dt0;
+    if (dt >= 0 && dt < 1.25) {
+      const u = easeOutExpo(dt / 1.25);
+      const rad = 110 + u * 1240;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(960, 540, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(130, 240, 255, ${((1 - u) * 0.42).toFixed(3)})`;
+      ctx.lineWidth = (1 - u) * 8 + 1;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+}
+
+const $ = id => document.getElementById(id);
+const SCENES = ['s0','s1','s2','s3','s4','s5a','s5','s6','s7','s8','s9','s10'].map($);
+
+function hideAll() {
+  for (const s of SCENES) { s.style.opacity = 0; s.style.transform = 'none'; }
+}
+function sceneAlpha(t, a, b, fadeIn = 0.26, fadeOut = 0.24) {
+  if (t < a || t >= b) return 0;
+  return Math.min(prog(t, a, a + fadeIn), 1 - prog(t, b - fadeOut, b));
+}
+function slamIn(el, t, t0, dur = 0.30, startScale = 1.22) {
+  const p = prog(t, t0, t0 + dur);
+  if (p <= 0) { el.style.opacity = 0; return; }
+  const e = easeOutBack(p);
+  el.style.opacity = clamp(p * 3.2);
+  el.style.transform = `scale(${(startScale + (1 - startScale) * e).toFixed(4)})`;
+}
+function slideUp(el, t, t0, dur = 0.36, dy = 40) {
+  const p = prog(t, t0, t0 + dur);
+  if (p <= 0) { el.style.opacity = 0; return; }
+  const e = easeOutExpo(p);
+  el.style.opacity = clamp(p * 2.8);
+  el.style.transform = `translateY(${((1 - e) * dy).toFixed(2)}px)`;
+}
+
+window.renderAt = function(t) {
+  hideAll();
+  const inPreDropSilence = (t >= 27.75 * BAR && t < 28.0 * BAR);
+  const inFakeOutBlack   = (t >= 33.38 * BAR && t < 35.0 * BAR);
+  const inSilence = inPreDropSilence || inFakeOutBlack;
+  const beatFrac = (t % BEAT) / BEAT;
+  const beatPulse = inSilence ? 0 : Math.exp(-beatFrac * 9.0);
+
+  const is4K = (t >= 11 * BAR && t < 16 * BAR);
+  const isNics = (t >= 22 * BAR && t < 26 * BAR);
+  const isKillShot = t >= 35 * BAR;
+  const energy = (t >= 28 * BAR && t < 31 * BAR) || isKillShot ? 1.0 : (is4K ? 0.90 : 0.45);
+  const glMode = isKillShot || (t >= 28 * BAR && t < 31 * BAR) ? 2.0 : (is4K ? 1.0 : 0.0);
+  const actMode = isKillShot ? 'killshot'
+    : (t >= 28 * BAR && t < 31 * BAR ? 'roadmap'
+    : (is4K ? '4k120' : (isNics ? 'nics' : (t >= 2 * BAR && t < 5 * BAR ? 'hero' : 'studio'))));
+
+  // Render WebGL2 Silk Aurora Shader
+  if (gl && glProg) {
+    gl.viewport(0, 0, 1920, 1080);
+    gl.uniform1f(uTime, t);
+    gl.uniform1f(uEnergy, energy);
+    gl.uniform1f(uPulse, beatPulse);
+    gl.uniform1f(uMode, glMode);
+    gl.uniform1f(uBlackout, inSilence ? 1.0 : 0.0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  // Render Architectural 3D Vector FX
+  drawArchitectural3D(t, energy, beatPulse, inSilence, actMode);
+
+  // Cinema 2.39:1 Anamorphic Letterbox (Opening Hook & Post-Credits Kill-Shot)
+  let lbH = 0;
+  if (t < 2 * BAR) lbH = 56;
+  else if (t < 2 * BAR + 0.5) lbH = 56 * (1 - easeOutExpo(prog(t, 2*BAR, 2*BAR + 0.5)));
+  else if (t >= 34 * BAR) lbH = 52 * easeOutExpo(prog(t, 34*BAR, 34*BAR + 0.55));
+  $('lbTop').style.height = `${lbH.toFixed(1)}px`;
+  $('lbBot').style.height = `${lbH.toFixed(1)}px`;
+
+  // Horizontal Anamorphic Optical Streak
+  let flareA = 0, flareY = 50;
+  for (const [dt0, fy] of [[2*BAR, 39], [11*BAR, 41], [28*BAR, 36], [35*BAR, 37]]) {
+    const dt = t - dt0;
+    if (dt >= 0 && dt < 0.90) {
+      flareA = Math.max(flareA, Math.sin((dt / 0.90) * Math.PI) * 0.80);
+      flareY = fy;
+    }
+  }
+  $('anamorphicFlare').style.opacity = flareA.toFixed(3);
+  $('anamorphicFlare').style.top = `${flareY}%`;
+
+  // Soft Eye-Friendly Drop Bloom
+  let glow = 0;
+  for (const dt0 of [2*BAR, 11*BAR, 28*BAR, 35*BAR]) {
+    const dt = t - dt0;
+    if (dt >= 0 && dt < 0.40) {
+      const strength = (dt0 === 35*BAR) ? 0.34 : (dt0 === 28*BAR || dt0 === 11*BAR ? 0.28 : 0.22);
+      glow = Math.max(glow, Math.pow(1 - dt / 0.40, 2) * strength);
+    }
+  }
+  $('softGlow').style.opacity = glow.toFixed(3);
+
+  // ===== ACT 0: SURPRISE CINEMA OPENING HOOK (0.00 - 2*BAR) =====
+  if (t < 2 * BAR) {
+    $('s0').style.opacity = 1;
+    $('s0Kick').style.opacity = (t < 6 * BEAT) ? 0.85 : 0;
+    const lines = [
+      { el: $('s0L1'), a: 0, b: 2 * BEAT },
+      { el: $('s0L2'), a: 2 * BEAT, b: 4 * BEAT },
+      { el: $('s0L3'), a: 4 * BEAT, b: 6 * BEAT },
+      { el: $('s0L4'), a: 6 * BEAT, b: 8 * BEAT },
+    ];
+    for (const ln of lines) {
+      if (t >= ln.a && t < ln.b) {
+        const p = prog(t, ln.a, ln.a + 0.20);
+        const sc = 1.34 - 0.34 * easeOutBack(p) + beatPulse * 0.015;
+        ln.el.style.opacity = 1;
+        ln.el.style.transform = `scale(${sc.toFixed(4)})`;
+      } else ln.el.style.opacity = 0;
+    }
+  }
+
+  // ===== ACT 1: PURE LUXURY BRAND HERO (2*BAR - 5*BAR) =====
+  else if (t < 5 * BAR) {
+    const t0 = 2 * BAR;
+    $('s1').style.opacity = sceneAlpha(t, t0, 5*BAR, 0.20, 0.30);
+    const pIcon = easeOutExpo(prog(t, t0, t0 + 0.55));
+    const ry = (1 - pIcon) * -38 + Math.sin((t - t0) * 1.4) * 5;
+    $('s1IconWrap').style.opacity = clamp(pIcon * 3);
+    $('s1IconWrap').style.transform = `scale(${(1.48 - pIcon * 0.48).toFixed(4)}) rotateY(${ry.toFixed(1)}deg)`;
+    slideUp($('s1Pill'), t, t0 + 0.16, 0.30, 24);
+    slamIn($('s1Title'), t, t0 + 0.22, 0.34, 1.16);
+    slideUp($('s1Sub'), t, t0 + 0.44, 0.34, 26);
+    slideUp($('s1Mini'), t, t0 + 0.66, 0.34, 20);
+  }
+
+  // ===== ACT 2: LIVE 2-STAGE DIRECT INSTALL SHOWCASE (5*BAR - 8*BAR) =====
+  else if (t < 8 * BAR) {
+    const t0 = 5 * BAR;
+    $('s2').style.opacity = sceneAlpha(t, t0, 8*BAR, 0.28, 0.26);
+    const pIn = easeOutExpo(prog(t, t0, t0 + 0.48));
+    $('s2Left').style.opacity = clamp(pIn * 2.5);
+    $('s2Left').style.transform = `translateY(${((1 - pIn) * 26).toFixed(1)}px)`;
+
+    const tClick = t0 + 2.25;
+    const ry = -13 + pIn * 5 + Math.sin((t - t0) * 0.7) * 1.2;
+    const tx = (1 - pIn) * 95;
+    const xf = `translateX(${tx.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(2.2deg) scale(${(0.96 + pIn * 0.04 + beatPulse * 0.006).toFixed(4)})`;
+
+    const pSwap = easeOutExpo(prog(t, tClick + 0.24, tClick + 0.68));
+    $('instWin1').style.opacity = (1 - pSwap).toFixed(3);
+    $('instWin1').style.transform = xf;
+    $('instWin2').style.opacity = pSwap.toFixed(3);
+    $('instWin2').style.transform = xf;
+
+    const pRip = prog(t, tClick, tClick + 0.48);
+    if (pRip > 0 && pRip < 1) {
+      $('clickRipple').style.opacity = ((1 - pRip) * 0.95).toFixed(3);
+      $('clickRipple').style.transform = `scale(${(0.5 + easeOutExpo(pRip) * 2.6).toFixed(3)})`;
+    } else $('clickRipple').style.opacity = 0;
+
+    $('instBadge').textContent = pSwap > 0.45 ? 'STEP 02 · 自动部署完成，装完即刻开用' : 'STEP 01 · 一键点击，零配置自动直装';
+    $('instSheen1').style.transform = `translateX(${(-110 + prog(t, t0 + 0.3, tClick) * 220).toFixed(1)}%)`;
+    $('instSheen2').style.transform = `translateX(${(-110 + prog(t, tClick + 0.35, 8 * BAR - 0.2) * 220).toFixed(1)}%)`;
+  }
+
+  // ===== ACT 3: 3-WINDOW 3D PARALLAX MAINTENANCE FAN-OUT (8*BAR - 11*BAR) =====
+  else if (t < 11 * BAR) {
+    const t0 = 8 * BAR;
+    $('s3').style.opacity = sceneAlpha(t, t0, 11*BAR, 0.28, 0.26);
+    const pIn = easeOutExpo(prog(t, t0, t0 + 0.48));
+    const pFan = easeOutExpo(prog(t, t0 + 0.35, t0 + 1.35));
+
+    $('s3Left').style.opacity = clamp(pIn * 2.5);
+    $('s3Left').style.transform = `translateY(${((1 - pIn) * 26).toFixed(1)}px)`;
+
+    const sway = Math.sin((t - t0) * 0.85) * 1.4;
+    $('fanMain').style.zIndex = 5;
+    $('fanMain').style.opacity = clamp(pIn * 2.8);
+    $('fanMain').style.transform = `translate3d(${((1 - pIn) * 80).toFixed(1)}px, 0px, 60px) rotateY(${(-10 + sway).toFixed(2)}deg) rotateX(2deg) scale(${(0.95 + beatPulse * 0.006).toFixed(4)})`;
+
+    $('fanShare').style.zIndex = 3;
+    $('fanShare').style.opacity = (pFan * 0.84).toFixed(3);
+    $('fanShare').style.transform = `translate3d(${(pFan * 125).toFixed(1)}px, ${(-pFan * 78).toFixed(1)}px, -90px) rotateY(${(-14 + sway).toFixed(2)}deg) rotateX(2.5deg) scale(0.84)`;
+
+    $('fanPerf').style.zIndex = 2;
+    $('fanPerf').style.opacity = (pFan * 0.78).toFixed(3);
+    $('fanPerf').style.transform = `translate3d(${(-pFan * 96).toFixed(1)}px, ${(pFan * 82).toFixed(1)}px, -140px) rotateY(${(-16 + sway).toFixed(2)}deg) rotateX(2deg) scale(0.80)`;
+
+    const pShield = easeOutExpo(prog(t, t0 + 0.55, t0 + 1.30));
+    $('popupShieldHud').style.opacity = pShield.toFixed(3);
+    $('popupShieldHud').style.transform = `translate3d(0px, ${((1 - pShield) * 28).toFixed(1)}px, 110px) scale(${(0.92 + pShield * 0.08).toFixed(4)})`;
+
+    $('maintSheen').style.transform = `translateX(${(-110 + prog(t, t0 + 0.35, 11 * BAR - 0.25) * 220).toFixed(1)}%)`;
+  }
+
+  // ===== ACT 4: 4K 120FPS 100Mbps CINEMA RECORDING BREAKTHROUGH (11*BAR - 16*BAR) =====
+  else if (t < 16 * BAR) {
+    const t0 = 11 * BAR;
+    $('s4').style.opacity = sceneAlpha(t, t0, 16*BAR, 0.22, 0.26);
+    $('recDot').style.opacity = (0.35 + 0.65 * (Math.sin((t - t0) * Math.PI * 2 / BEAT) * 0.5 + 0.5)).toFixed(2);
+
+    const el = t - t0;
+    const sec = Math.floor(el);
+    const frm = Math.floor((el - sec) * 120);
+    $('camTc').innerHTML = `4K UHD · 120P · 100M &nbsp;|&nbsp; 00:00:${String(sec).padStart(2,'0')}:${String(frm).padStart(3,'0')}`;
+
+    slideUp($('camHudTop'), t, t0, 0.26, 18);
+    slamIn($('camHero'), t, t0 + 0.08, 0.34, 1.20);
+    slamIn($('rc1'), t, t0 + 0.40, 0.30, 1.14);
+    slamIn($('rc2'), t, t0 + 0.68, 0.32, 1.18);
+    slamIn($('rc3'), t, t0 + 0.96, 0.30, 1.14);
+
+    const p120 = easeOutExpo(prog(t, t0 + 0.72, t0 + 1.90));
+    const p100 = easeOutExpo(prog(t, t0 + 1.00, t0 + 2.20));
+    $('v120').textContent = String(Math.round(30 + p120 * 90));
+    $('v100').textContent = String(Math.round(15 + p100 * 85));
+    $('rb1').style.width = `${(easeOutExpo(prog(t, t0 + 0.52, t0 + 1.65)) * 100).toFixed(1)}%`;
+    $('rb2').style.width = `${(p120 * 100).toFixed(1)}%`;
+    $('rb3').style.width = `${(p100 * 100).toFixed(1)}%`;
+  }
+
+  // ===== ACT 5A: DEDICATED MULTI-SCREEN COLLABORATION (16*BAR - 19*BAR) =====
+  else if (t < 19 * BAR) {
+    const t0 = 16 * BAR;
+    $('s5a').style.opacity = sceneAlpha(t, t0, 19*BAR, 0.26, 0.26);
+    const pIn = easeOutExpo(prog(t, t0, t0 + 0.50));
+    const sway = Math.sin((t - t0) * 0.9) * 1.6;
+    $('devLaptop').style.transform = `rotateY(${(12 - pIn * 5 + sway).toFixed(2)}deg) rotateX(2.5deg) scale(${(0.93 + pIn * 0.07).toFixed(4)})`;
+    $('devTablet').style.transform = `translateY(${((1 - pIn) * 40).toFixed(1)}px) rotateY(${(-10 + sway).toFixed(2)}deg) rotateX(2deg)`;
+
+    // Live Animated File Drag from Phone Mirror -> PC Drop Zone (clean dissolve into confirmation, zero overlap!)
+    const pDrag = easeOutExpo(prog(t, t0 + 0.65, t0 + 2.15));
+    const fx = 68 + pDrag * 245;
+    const fy = 152 - Math.sin(pDrag * Math.PI) * 48 + pDrag * 38;
+    const pillFade = 1 - prog(t, t0 + 2.02, t0 + 2.30);
+    $('dragFilePill').style.left = `${fx.toFixed(1)}px`;
+    $('dragFilePill').style.top  = `${fy.toFixed(1)}px`;
+    $('dragFilePill').style.opacity = clamp(prog(t, t0 + 0.45, t0 + 0.70) * pillFade).toFixed(3);
+    $('dragFilePill').style.transform = `scale(${(1 + Math.sin(pDrag * Math.PI) * 0.12 - (1 - pillFade) * 0.2).toFixed(3)})`;
+    $('dropZone').style.borderColor = pDrag > 0.85 ? 'rgba(92,244,255,0.92)' : 'rgba(94,224,255,0.45)';
+    $('dropZone').textContent = pDrag > 0.88 ? '✓ 4K_Demo.mp4 已瞬传至桌面' : '跨端文件拖拽 · 秒传直达';
+
+    // Live Seamless Cursor gliding cleanly across bezel to lower-right of Tablet Extended Screen!
+    const pCur = easeOutExpo(prog(t, t0 + 2.25, t0 + 3.95));
+    $('crossCursor').style.left = `${(430 + pCur * 270).toFixed(1)}px`;
+    $('crossCursor').style.top  = `${(310 + pCur * 172 - Math.sin(pCur * Math.PI) * 28).toFixed(1)}px`;
+
+    slideUp($('ca1'), t, t0 + 0.16, 0.32, 34);
+    slideUp($('ca2'), t, t0 + 0.34, 0.32, 34);
+    slideUp($('ca3'), t, t0 + 0.52, 0.32, 34);
+    slideUp($('ca4'), t, t0 + 0.70, 0.32, 34);
+  }
+
+  // ===== ACT 5B: DEDICATED DUAL-CHANNEL HUAWEI SHARE (19*BAR - 22*BAR) =====
+  else if (t < 22 * BAR) {
+    const t0 = 19 * BAR;
+    $('s5').style.opacity = sceneAlpha(t, t0, 22*BAR, 0.26, 0.26);
+    const p = easeOutExpo(prog(t, t0, t0 + 0.48));
+    $('s5Img').style.transform = `rotateY(${(13 - p * 5.5).toFixed(2)}deg) rotateX(2deg) scale(${(0.93 + p * 0.07 + beatPulse * 0.007).toFixed(4)})`;
+
+    const rp1 = ((t - t0) * 0.75) % 1;
+    const rp2 = ((t - t0) * 0.75 + 0.5) % 1;
+    $('s5R1').style.transform = `scale(${(0.68 + rp1 * 0.68).toFixed(3)})`;
+    $('s5R1').style.opacity = ((1 - rp1) * 0.62).toFixed(3);
+    $('s5R2').style.transform = `scale(${(0.68 + rp2 * 0.68).toFixed(3)})`;
+    $('s5R2').style.opacity = ((1 - rp2) * 0.62).toFixed(3);
+
+    slideUp($('ccPill'), t, t0 + 0.25, 0.34, 22);
+    const pSw = easeOutExpo(prog(t, t0 + 0.85, t0 + 1.25));
+    $('ccKnob').style.transform = `translateX(${(pSw * 26).toFixed(1)}px)`;
+    $('ccSw').style.background = pSw > 0.45 ? 'linear-gradient(90deg, #1E70FF, #42E4FF)' : '#1B2C4E';
+    $('ccSt').textContent = pSw > 0.45 ? '已开启 · 实时联动' : '一键开关 · 零占用';
+
+    slideUp($('c51'), t, t0 + 0.18, 0.32, 34);
+    slideUp($('c52'), t, t0 + 0.42, 0.32, 34);
+    slideUp($('c53'), t, t0 + 0.66, 0.32, 34);
+  }
+
+  // ===== ACT 6: 4 MAJOR NIC BRANDS (22*BAR - 26*BAR) =====
+  else if (t < 26 * BAR) {
+    const t0 = 22 * BAR;
+    $('s6').style.opacity = sceneAlpha(t, t0, 26*BAR, 0.26, 0.26);
+    slideUp($('s6Head'), t, t0, 0.36, 28);
+    slamIn($('bc1'), t, t0 + 0.20, 0.28, 1.12);
+    slamIn($('bc2'), t, t0 + 0.38, 0.28, 1.12);
+    slamIn($('bc3'), t, t0 + 0.56, 0.28, 1.12);
+    slamIn($('bc4'), t, t0 + 0.74, 0.28, 1.12);
+    slideUp($('s6Bonus'), t, t0 + 1.05, 0.34, 22);
+  }
+
+  // ===== ACT 7: BUILDUP & 1-BEAT SILENCE (26*BAR - 28*BAR) =====
+  else if (t < 28 * BAR) {
+    const t0 = 26 * BAR;
+    $('s7').style.opacity = 1;
+    const w1 = $('s7W1'), w2 = $('s7W2'), w3 = $('s7W3'), lb = $('laserBeam');
+    w1.style.opacity = w2.style.opacity = w3.style.opacity = lb.style.opacity = 0;
+
+    if (t < t0 + 2 * BEAT) {
+      slamIn(w1, t, t0, 0.24, 1.28);
+    } else if (t < t0 + 4 * BEAT) {
+      slamIn(w2, t, t0 + 2 * BEAT, 0.24, 1.28);
+    } else if (t < 27.75 * BAR) {
+      const p = prog(t, t0 + 4 * BEAT, 27.75 * BAR);
+      w3.style.opacity = clamp(p * 3.5);
+      w3.style.transform = `scale(${(0.98 + p * 0.10).toFixed(4)})`;
+    } else {
+      const p = prog(t, 27.75 * BAR, 28.0 * BAR);
+      lb.style.opacity = 1;
+      lb.style.width = `${(1580 * (1 - p * 0.88)).toFixed(0)}px`;
+      lb.style.height = `${(3 + p * 10).toFixed(1)}px`;
+    }
+  }
+
+  // ===== ACT 8: CLIMAX 1 — ROADMAP 1.0 -> 1.1 -> 2.0 -> X.0 (28*BAR - 31*BAR) =====
+  else if (t < 31 * BAR) {
+    const t0 = 28 * BAR;
+    $('s8').style.opacity = sceneAlpha(t, t0, 31*BAR, 0.22, 0.28);
+    $('s8').style.transform = `scale(${(1 + beatPulse * 0.009).toFixed(4)})`;
+    slideUp($('s8Pill'), t, t0, 0.26, 22);
+    slamIn($('s8Title'), t, t0 + 0.08, 0.32, 1.20);
+    slideUp($('s8Sub'), t, t0 + 0.30, 0.32, 24);
+
+    slamIn($('rn1'), t, t0 + 0.50, 0.28, 1.14);
+    slamIn($('ra1'), t, t0 + 0.72, 0.20, 1.26);
+    slamIn($('rn2'), t, t0 + 0.86, 0.32, 1.20);
+    slamIn($('ra2'), t, t0 + 1.14, 0.20, 1.26);
+    slamIn($('rn3'), t, t0 + 1.28, 0.32, 1.18);
+    slamIn($('ra3'), t, t0 + 1.56, 0.20, 1.26);
+    slamIn($('rn4'), t, t0 + 1.70, 0.32, 1.20);
+    slideUp($('s8Stamp'), t, t0 + 2.08, 0.34, 22);
+  }
+
+  // ===== ACT 9: FAKE-OUT END CARD -> FADES TO PITCH BLACK & SILENCE! (31*BAR - 34*BAR) =====
+  else if (t < 34 * BAR) {
+    const t0 = 31 * BAR;
+    $('s9').style.opacity = sceneAlpha(t, t0, 33.38 * BAR, 0.32, 0.90);
+    slamIn($('s9Icon'), t, t0, 0.42, 1.22);
+    slamIn($('s9Title'), t, t0 + 0.14, 0.36, 1.14);
+    slideUp($('s9Slogan'), t, t0 + 0.36, 0.36, 26);
+    slideUp($('s9Badges'), t, t0 + 0.56, 0.36, 24);
+  }
+
+  // ===== ACT 10: POST-CREDITS TWIST & UNEXPECTED 3D GITHUB KILL-SHOT (34*BAR - 40*BAR) =====
+  else {
+    $('s10').style.opacity = 1;
+    const tw1 = $('tw1'), tw2 = $('tw2'), kw = $('killWrap'), foot = $('s10Foot');
+    tw1.style.opacity = tw2.style.opacity = kw.style.opacity = foot.style.opacity = 0;
+
+    if (t < 34.5 * BAR) {
+      const a = sceneAlpha(t, 34.0 * BAR, 34.5 * BAR, 0.18, 0.14);
+      tw1.style.opacity = a.toFixed(3);
+      tw1.style.transform = `scale(${(0.96 + prog(t, 34.0*BAR, 34.5*BAR) * 0.06).toFixed(4)})`;
+    } else if (t < 35.0 * BAR) {
+      const a = sceneAlpha(t, 34.5 * BAR, 35.0 * BAR, 0.16, 0.12);
+      tw2.style.opacity = a.toFixed(3);
+      tw2.style.transform = `scale(${(0.96 + prog(t, 34.5*BAR, 35.0*BAR) * 0.08).toFixed(4)})`;
+    } else {
+      const t0 = 35.0 * BAR;
+      const fadeEnd = 1 - prog(t, DURATION - 0.80, DURATION);
+      kw.style.opacity = (clamp(prog(t, t0, t0 + 0.20)) * fadeEnd).toFixed(3);
+      foot.style.opacity = (clamp(prog(t, t0 + 0.35, t0 + 0.75)) * fadeEnd).toFixed(3);
+      kw.style.transform = `scale(${(1 + beatPulse * 0.011).toFixed(4)})`;
+
+      const pGh = easeOutExpo(prog(t, t0, t0 + 0.68));
+      const rotY = (1 - pGh) * 180 + Math.sin((t - t0) * 1.5) * 9;
+      const rotX = Math.cos((t - t0) * 1.1) * 5;
+      $('s10Gh').style.transform = `rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg) scale(${(0.62 + pGh * 0.38).toFixed(4)})`;
+
+      slideUp($('s10Pill'), t, t0 + 0.14, 0.30, 22);
+      slamIn($('s10Title'), t, t0 + 0.22, 0.36, 1.20);
+      slideUp($('s10Sub'), t, t0 + 0.46, 0.34, 24);
+      slamIn($('oc1'), t, t0 + 0.72, 0.26, 1.14);
+      slamIn($('oc2'), t, t0 + 0.92, 0.26, 1.14);
+      slamIn($('oc3'), t, t0 + 1.12, 0.26, 1.14);
+      slamIn($('oc4'), t, t0 + 1.32, 0.26, 1.14);
+      slideUp($('s10Kick'), t, t0 + 1.72, 0.38, 22);
+    }
+  }
+};
+
+window.renderAt(31.5);
+</script>
+</body>
+</html>

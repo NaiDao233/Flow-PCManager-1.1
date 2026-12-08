@@ -1,0 +1,14 @@
+LIBRARY winHilinkSdkClient
+EXPORTS
+?SetReceiveStatusCallBack@@YAHP6AXH@Z@Z=winHilinkSdkClient_orig.?SetReceiveStatusCallBack@@YAHP6AXH@Z@Z
+?ClientSendData@@YAHPEBD0I@Z=winHilinkSdkClient_orig.?ClientSendData@@YAHPEBD0I@Z
+?HilinkSDKClientDeinit@@YAHXZ=winHilinkSdkClient_orig.?HilinkSDKClientDeinit@@YAHXZ
+?ClientRegisterDevice@@YAHPEADH@Z=winHilinkSdkClient_orig.?ClientRegisterDevice@@YAHPEADH@Z
+?ClientHilinkSDKStop@@YAHXZ=winHilinkSdkClient_orig.?ClientHilinkSDKStop@@YAHXZ
+?ClientGetDeviceInfo@@YAHPEAUHilinkBasicInfoStru@@@Z=winHilinkSdkClient_orig.?ClientGetDeviceInfo@@YAHPEAUHilinkBasicInfoStru@@@Z
+?ClientDeleteDevice@@YAHXZ=winHilinkSdkClient_orig.?ClientDeleteDevice@@YAHXZ
+?ClientQueryDeviceId@@YAHPEADH@Z=winHilinkSdkClient_orig.?ClientQueryDeviceId@@YAHPEADH@Z
+?ClientUpdateDeviceInfo@@YAHUHilinkBasicInfoStru@@@Z=winHilinkSdkClient_orig.?ClientUpdateDeviceInfo@@YAHUHilinkBasicInfoStru@@@Z
+?SetReceiveDataCallBack@@YAHP6AXPEBD0H@Z@Z=winHilinkSdkClient_orig.?SetReceiveDataCallBack@@YAHP6AXPEBD0H@Z@Z
+?HilinkSDKClientInit@@YAHXZ=winHilinkSdkClient_orig.?HilinkSDKClientInit@@YAHXZ
+?ClientHilinkSDKStart@@YAHXZ=winHilinkSdkClient_orig.?ClientHilinkSDKStart@@YAHXZ

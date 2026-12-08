@@ -1,0 +1,12 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "remote-keepalive",
+    "generatedAt":  "2026-10-30T20:24:05.3344357+08:00",
+    "installOrderAfter":  "bios-guard",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+
+              ]
+}

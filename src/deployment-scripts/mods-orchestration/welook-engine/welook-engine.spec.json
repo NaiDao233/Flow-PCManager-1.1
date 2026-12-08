@@ -1,0 +1,12 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "welook-engine",
+    "generatedAt":  "2026-10-30T20:24:05.3949913+08:00",
+    "installOrderAfter":  "user-settings",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+
+              ]
+}

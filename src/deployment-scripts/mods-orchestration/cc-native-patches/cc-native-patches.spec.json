@@ -1,0 +1,25 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "cc-native-patches",
+    "generatedAt":  "2026-10-30T20:24:05.1177704+08:00",
+    "installOrderAfter":  "murocapi",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+                  {
+                      "src":  "SmartCameraUITrans.dll",
+                      "dest":  "{PCM}\\SmartCameraUITrans.dll",
+                      "bytes":  153024,
+                      "sha256":  "6293D46A881D4697AAC8187987F2130947E0A5ED24F05217F1E4873385E0EBDB",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "FreeTouchUITrans.dll",
+                      "dest":  "{PCM}\\FreeTouchUITrans.dll",
+                      "bytes":  133056,
+                      "sha256":  "3279AA279E7924B96CDCCC777CA9670074641DE2709D6615BCDFBEBB63EB2640",
+                      "backup":  true
+                  }
+              ]
+}

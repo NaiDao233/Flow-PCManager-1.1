@@ -1,0 +1,42 @@
+﻿{
+    "component":  "welook-recording-engine",
+    "version":  "1.0.0",
+    "source":  "recording-source",
+    "defaults":  {
+                     "fps":  60,
+                     "force_sdr":  1,
+                     "official_parallel":  0,
+                     "audio":  1,
+                     "direct":  1,
+                     "format":  "sdr",
+                     "bitrate":  60000000,
+                     "preset":  "1080p"
+                 },
+    "files":  [
+                  {
+                      "name":  "HwPcModRec.exe",
+                      "size":  32256,
+                      "sha256":  "E945EA0FCDA6AC261F3AC50193901A255257C6300F4872577B6B1019E7B5B920"
+                  },
+                  {
+                      "name":  "HwrecSettings.exe",
+                      "size":  16384,
+                      "sha256":  "9E8056EC7D33ADB6F5AE423CD7BB10A9F1F0B292A58255C120D8302683ACB3F6"
+                  },
+                  {
+                      "name":  "welook.ini.template",
+                      "size":  143,
+                      "sha256":  "D5C82306936EEF2BDAA44CC722EF34E432F108352D098D881BE6C4746F6248D3"
+                  },
+                  {
+                      "name":  "welook_cfr.dll",
+                      "size":  78848,
+                      "sha256":  "5504C1095CBA662FF12303B57C9773444CD299A435DD3409EADA1E16D3297DF1"
+                  }
+              ],
+    "limits":  [
+                   "120 fps and high resolutions depend on capture/encoder capabilities; no zero-drop guarantee",
+                   "4K may be scaled when display resolution is lower",
+                   "Hardware/driver-dependent audio enhancement remains prerequisite-gated"
+               ]
+}

@@ -1,0 +1,10 @@
+LIBRARY RealtekBTHuawei
+EXPORTS
+    RTKStartWatchHciConnCompEvent
+    RTKStartWatchHciDisconnEvent
+    RTKStopWatchHciEvent
+    RtkApplCloseAdv
+    RtkApplCloseDevice
+    RtkApplOpenDevice
+    RtkApplSendAdv
+    RtkSendHciLeSetMultiAdvParam

@@ -1,0 +1,127 @@
+﻿Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+function Save-State($State, [string]$Path) {
+    $tmp = $Path + '.tmp'
+    $json = $State | ConvertTo-Json -Depth 30
+    $bytes = [Text.Encoding]::UTF8.GetBytes($json)
+    $fs = [IO.File]::Open($tmp, [IO.FileMode]::Create, [IO.FileAccess]::Write, [IO.FileShare]::None)
+    try { $fs.Write($bytes, 0, $bytes.Length); $fs.Flush($true) } finally { $fs.Dispose() }
+    if ([IO.File]::Exists($Path)) {
+        # PowerShell maps $null to an empty string for File.Replace; use a real backup path.
+        $bak = $Path + '.bak-' + [Guid]::NewGuid().ToString('N')
+        try { [IO.File]::Replace($tmp, $Path, $bak) } finally { if ([IO.File]::Exists($bak)) { [IO.File]::Delete($bak) } }
+    } else { [IO.File]::Move($tmp, $Path) }
+}
+function Resolve-PcManager([string]$Path, [string]$TestRoot) {
+    if ($TestRoot) {
+        if (-not $Path) { throw 'TestRoot requires explicit PcManagerDir' }
+    } elseif (-not $Path) {
+        foreach ($key in @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\PCManager.exe','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths\PCManager.exe')) {
+            if (Test-Path -LiteralPath $key) {
+                $item = Get-Item -LiteralPath $key
+                $exe = [string]$item.GetValue('')
+                if ($exe) { $Path = Split-Path -Parent $exe.Trim('"'); break }
+            }
+        }
+        if (-not $Path) {
+            foreach ($root in @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall')) {
+                foreach ($item in @(Get-ChildItem -LiteralPath $root)) {
+                    if ([string]$item.GetValue('DisplayName') -match 'PCManager|PC Manager|电脑管家') {
+                        $loc = [string]$item.GetValue('InstallLocation')
+                        if ($loc) { $Path = $loc; break }
+                    }
+                }
+                if ($Path) { break }
+            }
+        }
+        if (-not $Path) { $Path = Join-Path $env:ProgramFiles 'Huawei\PCManager' }
+    }
+    $Path = [IO.Path]::GetFullPath($Path).TrimEnd('\')
+    Assert-TestPath $Path $TestRoot
+    $exe = Join-Path $Path 'PCManager.exe'
+    if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw "PCManager executable missing: $exe" }
+    $version = (Get-Item -LiteralPath $exe).VersionInfo.FileVersion
+    # This source was verified only against the 11.0.0.0 configuration schema.
+    if ($version -ne '11.0.0.0') { throw "Unsupported PCManager version: $version (expected 11.0.0.0)" }
+    return $Path
+}
+function Assert-TestPath([string]$Path, [string]$TestRoot) {
+    if ($TestRoot) {
+        $root = [IO.Path]::GetFullPath($TestRoot).TrimEnd('\') + '\'
+        $full = [IO.Path]::GetFullPath($Path)
+        if (-not $full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase)) { throw "Path outside TestRoot: $Path" }
+        $p = $full
+        while ($p) {
+            if ((Test-Path -LiteralPath $p) -and ((Get-Item -LiteralPath $p -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw "Reparse point forbidden: $p" }
+            $parent = Split-Path -Parent $p
+            if ($parent -eq $p) { break }
+            $p = $parent
+        }
+    }
+}
+function Get-RegSnapshot([string]$Path, [string]$Name) {
+    $exists = Test-Path -LiteralPath $Path
+    $present = $false; $kind = $null; $value = $null
+    if ($exists) {
+        $k = Get-Item -LiteralPath $Path
+        $present = $k.GetValueNames() -contains $Name
+        if ($present) { $kind = $k.GetValueKind($Name).ToString(); $value = $k.GetValue($Name, $null, [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames) }
+    }
+    return [pscustomobject]@{ Path=$Path; Name=$Name; KeyExisted=$exists; Present=$present; Kind=$kind; Value=$value }
+}
+function Restore-Reg($r) {
+    if ($r.Present) {
+        New-Item -Path $r.Path -Force | Out-Null
+        $value = $r.Value
+        switch ($r.Kind) {
+            'Binary' { $value = [byte[]]$value }
+            'MultiString' { $value = [string[]]$value }
+            'DWord' { $value = [int]$value }
+            'QWord' { $value = [long]$value }
+        }
+        New-ItemProperty -LiteralPath $r.Path -Name $r.Name -Value $value -PropertyType $r.Kind -Force | Out-Null
+    } elseif (Test-Path -LiteralPath $r.Path) {
+        $key = Get-Item -LiteralPath $r.Path
+        if ($key.GetValueNames() -contains $r.Name) { Remove-ItemProperty -LiteralPath $r.Path -Name $r.Name }
+    }
+    if (-not $r.KeyExisted -and (Test-Path -LiteralPath $r.Path)) {
+        $k = Get-Item -LiteralPath $r.Path
+        if ($k.ValueCount -eq 0 -and $k.SubKeyCount -eq 0) { Remove-Item -LiteralPath $r.Path }
+    }
+    $actual = Get-RegSnapshot $r.Path $r.Name
+    if ($actual.Present -ne $r.Present -or ($r.Present -and ($actual.Kind -ne $r.Kind -or (ConvertTo-Json -InputObject $actual.Value -Compress) -ne (ConvertTo-Json -InputObject $r.Value -Compress)))) { throw "Registry restore assertion failed: $($r.Name)" }
+}
+function Read-XmlText([string]$Path) {
+    $bytes = [IO.File]::ReadAllBytes($Path)
+    $enc = New-Object Text.UTF8Encoding($false)
+    if ([IO.Path]::GetFileName($Path) -like 'MdcCenterPlugins.xml*') { $enc = [Text.Encoding]::GetEncoding(936) }
+    if ($bytes.Length -ge 2 -and $bytes[0] -eq 255 -and $bytes[1] -eq 254) { $enc = [Text.Encoding]::Unicode }
+    $text = $enc.GetString($bytes).TrimStart([char]0xFEFF)
+    return [pscustomobject]@{ Text=$text; Encoding=$enc }
+}
+function Restore-File($Op) {
+    if (-not (Test-Path -LiteralPath $Op.Backup -PathType Leaf)) { throw "Backup missing: $($Op.Backup)" }
+    if ((Get-FileHash -LiteralPath $Op.Backup).Hash -ne $Op.Hash) { throw "Backup corrupt: $($Op.Backup)" }
+    # Restore only the feature element owned by this component; preserve unrelated user edits.
+    $current = Read-XmlText $Op.Path
+    $original = Read-XmlText $Op.Backup
+    $old = [regex]::Match($original.Text, $Op.Pattern)
+    $now = [regex]::Match($current.Text, $Op.Pattern)
+    if ($old.Success) {
+        if (-not $now.Success) { throw "Restore target missing: $($Op.Path)" }
+        $restoreValue = $old.Value
+        if ($Op.Path -like '*MdcCenterPlugins.xml') {
+            $oldOpen = [regex]::Match($old.Value,'<open>\s*\d+\s*</open>').Value
+            $restoreValue = [regex]::Replace($now.Value,'<open>\s*\d+\s*</open>',$oldOpen)
+        }
+        $text = $current.Text.Substring(0,$now.Index) + $restoreValue + $current.Text.Substring($now.Index+$now.Length)
+    } else {
+        $text = $current.Text
+        if ($now.Success) { $text = $text.Remove($now.Index,$now.Length) }
+    }
+    if ($text -ne $current.Text) { [IO.File]::WriteAllText($Op.Path,$text,$current.Encoding) }
+    $check = [regex]::Match((Read-XmlText $Op.Path).Text,$Op.Pattern)
+    if ($Op.Path -like '*MdcCenterPlugins.xml') {
+        if ([regex]::Match($check.Value,'<open>\s*\d+\s*</open>').Value -cne $oldOpen) { throw 'Plugin restore assertion failed' }
+    } elseif ($check.Success -ne $old.Success -or $check.Value -cne $old.Value) { throw 'File restore assertion failed' }
+}

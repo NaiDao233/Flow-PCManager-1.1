@@ -1,0 +1,40 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "welook-native4k",
+    "generatedAt":  "2026-10-30T20:24:05.2554095+08:00",
+    "installOrderAfter":  "core-identity",
+    "designOverrides":  {
+                            "WeLook.exe":  "A4FF228C9F1E27D93D5018C351667D3826B46468CA59A1D7C8DDF5E09E3B3723",
+                            "Recorder.dll":  "5B085C65BA0EE8F3685991C9F26F5CBB32231B253168B30F9F533A93722EBE7F"
+                        },
+    "files":  [
+                  {
+                      "src":  "WeLook.exe",
+                      "dest":  "{PCM}\\WeLook.exe",
+                      "bytes":  400896,
+                      "sha256":  "A4FF228C9F1E27D93D5018C351667D3826B46468CA59A1D7C8DDF5E09E3B3723",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "Recorder.dll",
+                      "dest":  "{PCM}\\Recorder.dll",
+                      "bytes":  408512,
+                      "sha256":  "5B085C65BA0EE8F3685991C9F26F5CBB32231B253168B30F9F533A93722EBE7F",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "ffmpeg.exe",
+                      "dest":  "{PCM}\\HwPcMod\\ffmpeg.exe",
+                      "bytes":  79406592,
+                      "sha256":  "8BC19D4E2A4C30873EC1EB847A5FBBDF8FEAF333C6A323795B4784A3D46FFC3E",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "HwPcModUpscale.exe",
+                      "dest":  "{PCM}\\HwPcMod\\HwPcModUpscale.exe",
+                      "bytes":  6656,
+                      "sha256":  "481ECE37B3E23A24343AC5859B09A3E6276691024FFDAA052A3BAD55259B3E25",
+                      "backup":  true
+                  }
+              ]
+}

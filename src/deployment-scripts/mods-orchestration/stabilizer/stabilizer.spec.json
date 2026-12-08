@@ -1,0 +1,12 @@
+﻿{
+    "schemaVersion":  1,
+    "componentId":  "stabilizer",
+    "generatedAt":  "2026-10-30T20:24:05.4094996+08:00",
+    "installOrderAfter":  "remote-reboot-guard",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+
+              ]
+}

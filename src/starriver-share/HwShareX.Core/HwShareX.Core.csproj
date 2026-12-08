@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <AssemblyName>HwShareX.Core</AssemblyName>
+    <Version>1.0.0</Version>
+    <Description>HwPcMod Clean-Room Multi-Channel LAN Interconnect Engine (UDP/TCP 5684)</Description>
+  </PropertyGroup>
+</Project>

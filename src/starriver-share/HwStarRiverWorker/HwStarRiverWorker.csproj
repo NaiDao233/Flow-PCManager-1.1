@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>HwStarRiverWorker</AssemblyName>
+    <Version>1.1.10</Version>
+    <Description>华为电脑管家流光版 1.1 分享兼容引擎</Description>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <TrimmerRootAssembly Include="HwShareX.Core" />
+    <TrimmerRootAssembly Include="HwStarRiverWorker" />
+    <ProjectReference Include="..\HwShareX.Core\HwShareX.Core.csproj" />
+  </ItemGroup>
+</Project>

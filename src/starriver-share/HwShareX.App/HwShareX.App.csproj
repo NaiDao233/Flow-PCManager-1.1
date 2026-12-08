@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>HwShareX</AssemblyName>
+    <Version>1.0.0</Version>
+    <Description>HwPcMod 极速星河互联传输客户端（多通道并发 + UDID 信任白名单 + VPN 隔离）</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HwShareX.Core\HwShareX.Core.csproj" />
+  </ItemGroup>
+</Project>

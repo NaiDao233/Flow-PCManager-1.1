@@ -1,0 +1,32 @@
+﻿{
+    "schemaVersion":  1,
+    "componentId":  "display-mgmt",
+    "generatedAt":  "2026-10-30T20:24:05.1047667+08:00",
+    "installOrderAfter":  "anim-safe",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+                  {
+                      "src":  "SettingsBridge.dll",
+                      "dest":  "{PCM}\\HwPcMod\\SettingsBridge.dll",
+                      "bytes":  11264,
+                      "sha256":  "F5639AA4CE801144A0B3D271339D5B5D686FDD0EE8E30C4BEB1623DD26679DC3",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "HwSettings.exe",
+                      "dest":  "{PCM}\\HwSettings.exe",
+                      "bytes":  1731584,
+                      "sha256":  "B7F529D133C976FB57365600D6D039A11F30D473ACCFFCE4BB79BA11C3C562BA",
+                      "backup":  true
+                  },
+                  {
+                      "src":  "setting2.xml",
+                      "dest":  "{PCM}\\res\\layout\\setting2.xml",
+                      "bytes":  155677,
+                      "sha256":  "B7FB1BE370D2D5D73D95AE16B808EE997248498FBAB5044998F1DC84161E0C2D",
+                      "backup":  true
+                  }
+              ]
+}

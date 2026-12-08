@@ -1,0 +1,12 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "colorfield-fix",
+    "generatedAt":  "2026-10-30T20:24:05.2969264+08:00",
+    "installOrderAfter":  "update-lock",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+
+              ]
+}

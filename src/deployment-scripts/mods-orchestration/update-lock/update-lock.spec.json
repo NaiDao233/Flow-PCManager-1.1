@@ -1,0 +1,12 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "update-lock",
+    "generatedAt":  "2026-10-30T20:24:05.1327755+08:00",
+    "installOrderAfter":  "cc-native-patches",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+
+              ]
+}

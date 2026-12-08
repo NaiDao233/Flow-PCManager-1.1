@@ -1,0 +1,85 @@
+name: Bug 反馈（核心异常 / 兼容问题）
+description: 报告可复现的功能异常、闪退或网卡/协同兼容问题（必须填写完整环境与复现信息）
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 提交前须知
+        - 仅描述“用不了”“打不开”“报错了”而无环境与复现信息的 Issue **不予处理**。
+        - 建议先使用「流光维护中心」一键生成桌面诊断包，并脱敏后贴出关键日志片段（**请勿泄露个人 SN / MAC / 账号信息**）。
+        - 本项目为个人学习研究开源项目，不提供一对一答疑与强制适配。
+
+  - type: input
+    id: device_model
+    attributes:
+      label: 设备型号（笔记本 / 主板）
+      description: 例如：联想拯救者 Y9000P 2025 / ROG 幻14 / 自组装台式机（主板型号）
+      placeholder: 请填写具体设备型号
+    validations:
+      required: true
+
+  - type: input
+    id: nic_model
+    attributes:
+      label: 无线网卡型号与驱动版本（涉及协同 / 分享 / 蓝牙问题必填）
+      description: 可在设备管理器中查看，例如：Intel BE200 (23.120.0.3) / MediaTek MT7925 / Qualcomm FastConnect 6900 / Realtek 8852BE
+      placeholder: 网卡型号 + 驱动版本
+    validations:
+      required: true
+
+  - type: input
+    id: os_version
+    attributes:
+      label: Windows 系统版本
+      description: 运行 winver 查看，例如：Windows 11 24H2 (26100.xxxx)
+      placeholder: Windows 11 / 10 版本号与内部版本
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: 涉及模块
+      options:
+        - 一键安装 / 卸载引导 (installer-shell / deployment-scripts)
+        - 维护中心 (maintenance-center)
+        - 4K120 高规格录屏增强 (welook-engine)
+        - 多屏协同 / 平板协同 / GPU 兼容 (tablet-gpu-bypass)
+        - 华为分享双通道 / 星河互联 (starriver-share)
+        - 无线网卡 P2P / BLE 兼容层 (wireless-p2p-wificx / wireless-ble-mode)
+        - 弹窗守卫 / 其他模块 (popup-guard)
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: 复现步骤
+      description: 请按 1 / 2 / 3 写明稳定复现的操作路径
+      placeholder: |
+        1. ...
+        2. ...
+        3. 出现异常现象：...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs_and_screenshots
+    attributes:
+      label: 报错信息 / 截图 / 脱敏后的诊断日志
+      description: 请粘贴关键报错截图或诊断日志片段（注意隐藏个人姓名、SN、MAC）
+      placeholder: 粘贴报错日志或直接拖入截图
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 确认事项
+      options:
+        - label: 我已阅读 DISCLAIMER.md，理解本项目按“现状”提供、仅供个人学习研究，不提供一对一答疑与强制适配。
+          required: true
+        - label: 我确认上传的截图与日志已移除个人敏感信息（账号、序列号、真实 MAC 等）。
+          required: true

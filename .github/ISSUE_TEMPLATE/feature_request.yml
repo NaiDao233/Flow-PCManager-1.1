@@ -1,0 +1,35 @@
+name: 架构与核心功能建议（面向 2.0 / X.0）
+description: 提交针对核心功能、底层架构优化、可落地的技术改进方案
+title: "[Proposal] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 提交前须知
+        - 1.0 与 1.1 均为底座版本，**无 1.x 更新计划**；后续演进直接面向 **2.0** 与 **X.0**。
+        - 欢迎提交针对核心功能、架构优化、可落地的修改建议；无依据吐槽、索取定制功能、重复无效反馈不会纳入开发规划。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 痛点或当前架构限制
+      description: 清晰描述需要解决的核心技术问题
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 可落地的技术方案
+      description: 请简述实现思路、涉及模块、兼容性影响或参考协议/API
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: pr_willingness
+    attributes:
+      label: 参与意向
+      options:
+        - label: 我愿意配合测试或直接提交 Pull Request 落地该方案
+          required: false

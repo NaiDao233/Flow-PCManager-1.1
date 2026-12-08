@@ -1,0 +1,18 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "anim-safe",
+    "generatedAt":  "2026-10-30T20:24:05.0952576+08:00",
+    "installOrderAfter":  "hwmdcmod",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+                  {
+                      "src":  "HwMdcAnimSafe.dll",
+                      "dest":  "{PCM}\\HwMdcAnimSafe.dll",
+                      "bytes":  18432,
+                      "sha256":  "632B3AA1AB1A90CD3FFC30594C95E1E3963B35B61FCF5D31FD84A858D6188C6C",
+                      "backup":  true
+                  }
+              ]
+}

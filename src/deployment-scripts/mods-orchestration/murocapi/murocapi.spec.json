@@ -1,0 +1,18 @@
+{
+    "schemaVersion":  1,
+    "componentId":  "murocapi",
+    "generatedAt":  "2026-10-30T20:24:05.1117664+08:00",
+    "installOrderAfter":  "display-mgmt",
+    "designOverrides":  {
+
+                        },
+    "files":  [
+                  {
+                      "src":  "murocapi.dll",
+                      "dest":  "{PCM}\\murocapi.dll",
+                      "bytes":  1345611,
+                      "sha256":  "78342F3F52EE1B5E5A91E134BC594FC100394F365B128053DAA45495EA82A7C2",
+                      "backup":  true
+                  }
+              ]
+}
