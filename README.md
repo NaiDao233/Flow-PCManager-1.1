@@ -34,7 +34,7 @@
 | **突破录屏规格限制** | 深度重构录屏参数编排与编码管线，突破官方默认帧率与码率上限，**最高支持 4K 120FPS、100 Mbps 高码率录屏**。 | [`src/deployment-scripts/mods-orchestration/welook-engine`](src/deployment-scripts/mods-orchestration/welook-engine) |
 | **全能多屏协同** | 手机与平板协同全链路兼容优化；内存级 GPU 白名单兼容与跨进程虚拟网卡/VPN 过滤守卫，零修改官方签名文件。 | [`src/tablet-gpu-bypass`](src/tablet-gpu-bypass)<br/>[`src/deployment-scripts/identity-collab`](src/deployment-scripts/identity-collab) |
 | **智能双通道华为分享** | 原生华为分享通道 + 自研「星河互联」局域网兼容通道并存，支持跨 HarmonyOS 5/6/7 稳定互传并在维护中心一键切换。 | [`src/starriver-share`](src/starriver-share)<br/>[`src/deployment-scripts/wireless-tools/share-compat`](src/deployment-scripts/wireless-tools/share-compat) |
-| **广泛的多品牌网卡适配** | 围绕现代 Windows 11 WiFiCx 架构与 BLE 广播差异深度适配，覆盖 **Intel / Qualcomm / MediaTek / Realtek 等大量主流无线网卡与大部分主流机型**（非全系保证，受具体驱动与硬件限制）。 | [`src/wireless-p2p-wificx`](src/wireless-p2p-wificx)<br/>[`src/wireless-ble-mode`](src/wireless-ble-mode) |
+| **广泛的多品牌网卡适配** | 以 `wireless-p2p-wificx`（WiFiCx P2P 虚拟网卡规范化 + 非白名单厂商回退 + Intel BLE 回退）与 `net_guard.h`（跨进程 VPN/虚拟网卡隔离）为主力，覆盖 **Intel / Qualcomm / MediaTek / Realtek 等大量主流无线网卡与大部分主流机型**（非全系保证，受具体驱动与硬件限制）；`wireless-ble-mode` 作为实验性探索模块保留。 | [`src/wireless-p2p-wificx`](src/wireless-p2p-wificx)<br/>[`src/wireless-ble-mode`](src/wireless-ble-mode) *(实验性)* |
 | **PopupGuard v2 静默弹窗拦截** | 全新重构 v2（`2.0.0.0`）引擎：硬编码白名单保护管家与多屏协同防误杀、窗口几何校验、99%+ 噪声前置过滤与无锁规则快照、只读联动官方拦截清单且默认静默零打扰。 | [`src/popup-guard`](src/popup-guard)<br/>[`src/deployment-scripts/mods-orchestration/popupguard`](src/deployment-scripts/mods-orchestration/popupguard) |
 | **纯代码宣传片引擎** | 开源 1.1 发布宣传片全套源码：WebGL2 液态极光着色器 + 134 BPM 纯 Python 立体声合成 + 1080p@60fps 无头渲染脚本。 | [`src/promo-studio`](src/promo-studio) |
 
@@ -53,8 +53,8 @@ Flow-PCManager-1.1-OpenSource/
 │   ├── installer-shell/             # C# / WPF 流光现代安装向导外壳
 │   ├── maintenance-center/          # C# / WPF 流光维护中心（巡检/诊断/切换/卸载）
 │   ├── starriver-share/             # C# 星河互联 · 华为分享局域网兼容通道引擎
-│   ├── wireless-p2p-wificx/         # C++17 通用 WiFiCx P2P 虚拟网卡规范化代理与单元测试
-│   ├── wireless-ble-mode/           # C++17 / CMake BLE Multi-Adv 广播代理与模式切换
+│   ├── wireless-p2p-wificx/         # C++17 通用 WiFiCx P2P 虚拟网卡规范化代理与单元测试（1.1 主力无线兼容层）
+│   ├── wireless-ble-mode/           # C++17 / CMake BLE Multi-Adv 代理（实验性/探索模块）
 │   ├── tablet-gpu-bypass/           # C++17 / MASM64 平板协同内存级 GPU 兼容与跨进程网络守卫
 │   ├── popup-guard/                 # C# 轻量化弹窗治理守卫
 │   ├── deployment-scripts/          # PowerShell 5.1 部署、录屏编排、健康巡检与无线工具集

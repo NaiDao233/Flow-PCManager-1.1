@@ -76,8 +76,8 @@ flowchart TD
   - 自动跳过 VPN 虚拟网卡（如 aTrust / VMware / EasyTier）防止误判。
   - 内置 `intel_ble_fallback.h` 与独立单元测试 `test_proxy.cpp`。
 
-### 2.4 `src/wireless-ble-mode` — BLE 多广播代理与设备发现兼容层（C++17 / CMake）
-- **定位**：针对部分非华为蓝牙控制器对多实例 BLE 广播（Multi-Adv）或特定厂商广播帧的兼容性差异，提供进程内本地代理与运行模式切换能力。
+### 2.4 `src/wireless-ble-mode` — BLE 多广播代理（C++17 / CMake，实验性探索模块）
+- **定位**：早期针对非瑞昱蓝牙控制器多实例 BLE 广播（Multi-Adv）差异设计的进程内代理实验框架。**注：1.1 实际生产环境的多网卡兼容主力由 `src/wireless-p2p-wificx`（`RealtekWiFi.dll`）与 `src/tablet-gpu-bypass/net_guard.h` 承担**，本模块作为技术探索与逆向参考保留，后续将在 `2.0` 中统一收编重构。
 - **独立文档**：详见 [src/wireless-ble-mode/README.md](../src/wireless-ble-mode/README.md) 与 [REVERSE-ENGINEERING.md](../src/wireless-ble-mode/docs/REVERSE-ENGINEERING.md)。
 - **协议**：GNU AGPL v3.0。
 
