@@ -37,12 +37,18 @@ int main() {
     setvbuf(stdout, nullptr, _IONBF, 0);
     int failures = 0;
 
-    // [1] Verify local wtsapi32.dll proxy loaded
+    // [1] Verify local wtsapi32.dll proxy loaded (same directory as test exe)
     HMODULE hWts = GetModuleHandleW(L"wtsapi32.dll");
     wchar_t wtsPath[MAX_PATH]{};
+    wchar_t exePath[MAX_PATH]{};
     GetModuleFileNameW(hWts, wtsPath, MAX_PATH);
+    GetModuleFileNameW(nullptr, exePath, MAX_PATH);
     std::printf("[1] Loaded wtsapi32.dll: %ls\n", wtsPath);
-    if (!wcsstr(wtsPath, L"tablet-gpu-inmem-src")) {
+    const wchar_t* wtsSlash = wcsrchr(wtsPath, L'\\');
+    const wchar_t* exeSlash = wcsrchr(exePath, L'\\');
+    size_t wtsDirLen = wtsSlash ? static_cast<size_t>(wtsSlash - wtsPath) : 0;
+    size_t exeDirLen = exeSlash ? static_cast<size_t>(exeSlash - exePath) : 0;
+    if (!wtsDirLen || wtsDirLen != exeDirLen || _wcsnicmp(wtsPath, exePath, wtsDirLen) != 0) {
         std::printf("FAIL: did not load local wtsapi32.dll!\n");
         failures++;
     }

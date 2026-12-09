@@ -29,7 +29,7 @@ echo === Copying official RealtekWiFi.dll as build\RealtekWiFi_orig.dll for expo
 copy /Y "C:\Program Files\Huawei\PCManager\RealtekWiFi.dll" build\RealtekWiFi_orig.dll >nul
 if errorlevel 1 exit /b 1
 
-echo === Running unit & ordinal forwarding tests ===
+echo === Running unit and ordinal forwarding tests ===
 pushd build
 test_proxy.exe
 set TEST_RC=%errorlevel%

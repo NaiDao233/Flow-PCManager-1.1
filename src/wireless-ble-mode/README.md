@@ -1,11 +1,12 @@
-# HwNicPatch · 华为电脑管家通用网卡补丁
+# Wireless BLE Mode（HwNicPatch · 实验性 BLE 多广播代理）
 
-让**非瑞昱蓝牙网卡**（Intel / MediaTek / Qualcomm / 其它）也能使用华为电脑管家的
-**多屏协同** 与 **华为分享** 发现能力。
+> [!NOTE]
+> **1.1 模块定位说明**：本模块为早期针对非瑞昱蓝牙控制器多实例 BLE 广播差异设计的**实验性探索框架**。在 **流光 · FLOW 1.1** 实际运行环境中，多品牌无线网卡适配的主力生效模块为 [`src/wireless-p2p-wificx`](../wireless-p2p-wificx)（`RealtekWiFi.dll`）与 [`src/tablet-gpu-bypass/net_guard.h`](../tablet-gpu-bypass)；本模块作为逆向研究与技术参考保留，后续将在 `2.0` 架构中统一收编。
 
-> 开源协议：**AGPL-3.0-or-later**（见 `LICENSE`）
-> 定位：可被 HwPcMod **1.1 / 2.0** 安装包直接调用的组件；也可单独安装
-> 状态：框架完整、可编译；**广播链路需要在真实设备上联调**（见「当前状态」）
+让**非瑞昱蓝牙网卡**（Intel / MediaTek / Qualcomm / 其它）探索通过 Windows 原生 WinRT 蓝牙栈转发华为电脑管家 `RealtekBTHuawei.dll` BLE 广播的代理实现。
+
+> 开源协议：**AGPL-3.0-or-later**（见仓库根目录 `LICENSE`）
+> 状态：代码框架与 CMake 构建完整，属于实验性/探索参考模块（详见「当前状态」）
 
 ---
 
