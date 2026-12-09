@@ -26,5 +26,6 @@
    - C++ 代理组件（`src/wireless-p2p-wificx`、`src/tablet-gpu-bypass`、`src/wireless-ble-mode`）修改后请同步更新并运行对应单元测试；
    - PowerShell 脚本须兼容 Windows PowerShell 5.1，并保留失败自动回滚能力；
    - 所有新增脚本与构建文件必须使用相对路径（`$PSScriptRoot` / `%~dp0`），不得写死个人磁盘目录。
-3. **协议一致性**：
-   - 提交代码即同意遵循本仓库的开源许可协议（[LICENSE](LICENSE)）及非商业研究声明（[DISCLAIMER.md](DISCLAIMER.md)）。
+3. **协议一致性（分模块授权）**：
+   - 向仓库主体提交的代码即同意依据 **[GNU AGPL-3.0](LICENSE)** 开源授权；
+   - 向独立分享模块 `src/starriver-share/`（及 `src/deployment-scripts/wireless-tools/share-compat/`）提交的代码即同意遵循 **[PolyForm Noncommercial License 1.0.0](THIRD_PARTY_NOTICES.md)**，且两者之间不得引入源码级耦合。
