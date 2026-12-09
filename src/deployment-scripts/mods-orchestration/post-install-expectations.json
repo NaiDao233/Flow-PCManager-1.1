@@ -1,4 +1,4 @@
-﻿{
+{
     "schemaVersion":  1,
     "kind":  "pcmanager-mod-post-install-expectations",
     "packageVersion":  "1.0.0",
@@ -239,14 +239,14 @@
                         "component":  "about",
                         "required":  true,
                         "path":  "{PCM}\\res\\layout\\guanyuWnd.xml",
-                        "sha256":  "FF2E080CE76087AEE72A70A49AFA52233145FE4480A1A914A02063C25884C41A",
+                        "sha256":  "64A0C9899BA80B66DDD037B0BBE3FDF9BB22DC2DA5103A80CDEB81B674AD70EF",
                         "note":  "HwPcMod 1.1 about dialog"
                     },
                     {
                         "component":  "about",
                         "required":  true,
                         "path":  "{PCM}\\res\\layout\\guanyuWnd_whitelogo.xml",
-                        "sha256":  "D775735C8F11512EB0AE93DCD2D3F868C863379FBE271F5CFB21573568978D5A",
+                        "sha256":  "3F8249FC227D3330B2A4B53D77B23FA77B7E5E0FF6526240B64D50633ABB262D",
                         "note":  "HwPcMod 1.1 about dialog"
                     }
                 ]

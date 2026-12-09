@@ -1467,8 +1467,8 @@
                                          },
                                          {
                                              "path":  "nfcqr/update-nfc-qr.ps1",
-                                             "bytes":  9073,
-                                             "sha256":  "A144B2EE9A0DDD1E1E678287D51A9788889359DEC45B80165A8FEA5ABB33B52E"
+                                             "bytes":  9591,
+                                             "sha256":  "B9FEF010F5B383D3884D162A0E43C6B8B08FF41CB4888EA1AE64444AAC77013D"
                                          }
                                      ]
                        },
@@ -1567,13 +1567,13 @@
                            "files":  [
                                          {
                                              "path":  "about/guanyuWnd.xml",
-                                             "bytes":  8571,
-                                             "sha256":  "FF2E080CE76087AEE72A70A49AFA52233145FE4480A1A914A02063C25884C41A"
+                                             "bytes":  8614,
+                                             "sha256":  "64A0C9899BA80B66DDD037B0BBE3FDF9BB22DC2DA5103A80CDEB81B674AD70EF"
                                          },
                                          {
                                              "path":  "about/guanyuWnd_whitelogo.xml",
-                                             "bytes":  4660,
-                                             "sha256":  "D775735C8F11512EB0AE93DCD2D3F868C863379FBE271F5CFB21573568978D5A"
+                                             "bytes":  4703,
+                                             "sha256":  "3F8249FC227D3330B2A4B53D77B23FA77B7E5E0FF6526240B64D50633ABB262D"
                                          }
                                      ]
                        }
